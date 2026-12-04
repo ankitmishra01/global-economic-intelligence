@@ -1,8 +1,23 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-04T09:11:58.125Z",
+ "generatedAt": "2026-12-04T18:17:57.567Z",
  "note": "Official daily reference data, not tick-by-tick prices.",
  "markets": {
+  "USD_BROAD": {
+   "key": "USD_BROAD",
+   "label": "Broad dollar",
+   "unit": "index",
+   "value": 123.988,
+   "date": "2026-11-27",
+   "previous": 124.103,
+   "previousDate": "2026-11-25",
+   "change": -0.115,
+   "changePct": -0.09,
+   "source": "Federal Reserve via FRED (DTWEXBGS)",
+   "frequency": "daily",
+   "releaseCadence": "weekly",
+   "freshness": "current"
+  },
   "BRENT": {
    "key": "BRENT",
    "label": "Brent",
@@ -16,7 +31,7 @@
    "source": "EIA via FRED (DCOILBRENTEU)",
    "frequency": "daily",
    "releaseCadence": "daily",
-   "freshness": "delayed"
+   "freshness": "stale"
   },
   "US10Y": {
    "key": "US10Y",
@@ -46,33 +61,18 @@
    "source": "EIA via FRED (DCOILWTICO)",
    "frequency": "daily",
    "releaseCadence": "daily",
-   "freshness": "delayed"
-  },
-  "USD_BROAD": {
-   "key": "USD_BROAD",
-   "label": "Broad dollar",
-   "unit": "index",
-   "value": 123.988,
-   "date": "2026-11-27",
-   "previous": 124.103,
-   "previousDate": "2026-11-25",
-   "change": -0.115,
-   "changePct": -0.09,
-   "source": "Federal Reserve via FRED (DTWEXBGS)",
-   "frequency": "daily",
-   "releaseCadence": "weekly",
-   "freshness": "current"
+   "freshness": "stale"
   },
   "VIX": {
    "key": "VIX",
    "label": "VIX",
    "unit": "index",
-   "value": 18.38,
-   "date": "2026-12-02",
-   "previous": 19.26,
-   "previousDate": "2026-12-01",
-   "change": -0.88,
-   "changePct": -4.57,
+   "value": 18.46,
+   "date": "2026-12-03",
+   "previous": 18.38,
+   "previousDate": "2026-12-02",
+   "change": 0.08,
+   "changePct": 0.44,
    "source": "Cboe via FRED (VIXCLS)",
    "frequency": "daily",
    "releaseCadence": "daily",
@@ -81,157 +81,157 @@
  },
  "fx": {
   "base": "USD",
-  "date": "2026-12-03",
-  "previousDate": "2026-12-02",
-  "monthAgoDate": "2026-11-03",
+  "date": "2026-12-04",
+  "previousDate": "2026-12-03",
+  "monthAgoDate": "2026-11-04",
   "source": "European Central Bank euro foreign exchange reference rates",
   "frequency": "daily",
   "freshness": "current",
   "values": {
    "JPY": {
-    "perUsd": 160.35,
-    "change1dPct": -0.63,
-    "change30dPct": 1.3
-   },
-   "CZK": {
-    "perUsd": 22.4725,
-    "change1dPct": 0.24,
-    "change30dPct": 3.2
-   },
-   "DKK": {
-    "perUsd": 6.9025,
-    "change1dPct": 0.27,
-    "change30dPct": 3.25
-   },
-   "GBP": {
-    "perUsd": 0.7703,
-    "change1dPct": 0.29,
-    "change30dPct": 3.3
-   },
-   "HUF": {
-    "perUsd": 341.26,
+    "perUsd": 161.05,
     "change1dPct": 0.44,
-    "change30dPct": 4.69
-   },
-   "PLN": {
-    "perUsd": 4.0939,
-    "change1dPct": 0.49,
-    "change30dPct": 3.57
-   },
-   "RON": {
-    "perUsd": 4.934,
-    "change1dPct": 0.34,
-    "change30dPct": 3.24
-   },
-   "SEK": {
-    "perUsd": 10.3653,
-    "change1dPct": 0.22,
-    "change30dPct": 5.81
-   },
-   "CHF": {
-    "perUsd": 0.8485,
-    "change1dPct": -0.12,
-    "change30dPct": 3.49
-   },
-   "ISK": {
-    "perUsd": 126.54,
-    "change1dPct": 0.27,
-    "change30dPct": 3.86
-   },
-   "NOK": {
-    "perUsd": 9.8615,
-    "change1dPct": 0.2,
-    "change30dPct": 6.84
-   },
-   "TRY": {
-    "perUsd": 50.8831,
-    "change1dPct": 0.04,
     "change30dPct": 1.77
    },
-   "AUD": {
-    "perUsd": 1.5113,
-    "change1dPct": 0.13,
-    "change30dPct": 5.55
+   "CZK": {
+    "perUsd": 22.5886,
+    "change1dPct": 0.52,
+    "change30dPct": 4.7
    },
-   "BRL": {
-    "perUsd": 5.6228,
-    "change1dPct": 0.54,
-    "change30dPct": 2.35
+   "DKK": {
+    "perUsd": 6.9189,
+    "change1dPct": 0.24,
+    "change30dPct": 4.3
    },
-   "CAD": {
-    "perUsd": 1.426,
-    "change1dPct": 0.02,
-    "change30dPct": 2.04
-   },
-   "CNY": {
-    "perUsd": 6.6587,
-    "change1dPct": -0.03,
-    "change30dPct": -0.2
-   },
-   "HKD": {
-    "perUsd": 7.8329,
-    "change1dPct": -0.04,
-    "change30dPct": -0.17
-   },
-   "IDR": {
-    "perUsd": 18404.55,
-    "change1dPct": -0.04,
-    "change30dPct": 1.48
-   },
-   "ILS": {
-    "perUsd": 3.2668,
-    "change1dPct": 0.07,
-    "change30dPct": 3.48
-   },
-   "INR": {
-    "perUsd": 92.9736,
-    "change1dPct": -0.02,
-    "change30dPct": -1.87
-   },
-   "KRW": {
-    "perUsd": 1321.5,
-    "change1dPct": -0.44,
-    "change30dPct": -1.72
-   },
-   "MXN": {
-    "perUsd": 19.6537,
-    "change1dPct": 0.22,
-    "change30dPct": 5.68
-   },
-   "MYR": {
-    "perUsd": 4.1685,
-    "change1dPct": 0.13,
-    "change30dPct": 2.24
-   },
-   "NZD": {
-    "perUsd": 1.851,
-    "change1dPct": 0.36,
-    "change30dPct": 4.11
-   },
-   "PHP": {
-    "perUsd": 64.0953,
-    "change1dPct": 0.17,
-    "change30dPct": 1
-   },
-   "SGD": {
-    "perUsd": 1.2937,
-    "change1dPct": -0.07,
-    "change30dPct": 0.98
-   },
-   "THB": {
-    "perUsd": 33.8155,
-    "change1dPct": -0.7,
-    "change30dPct": 0.18
-   },
-   "ZAR": {
-    "perUsd": 17.3461,
-    "change1dPct": -0.38,
+   "GBP": {
+    "perUsd": 0.7723,
+    "change1dPct": 0.26,
     "change30dPct": 4.26
    },
+   "HUF": {
+    "perUsd": 342.24,
+    "change1dPct": 0.29,
+    "change30dPct": 6.22
+   },
+   "PLN": {
+    "perUsd": 4.1191,
+    "change1dPct": 0.61,
+    "change30dPct": 5.5
+   },
+   "RON": {
+    "perUsd": 4.9529,
+    "change1dPct": 0.38,
+    "change30dPct": 4.42
+   },
+   "SEK": {
+    "perUsd": 10.4027,
+    "change1dPct": 0.36,
+    "change30dPct": 6.83
+   },
+   "CHF": {
+    "perUsd": 0.8539,
+    "change1dPct": 0.63,
+    "change30dPct": 4.71
+   },
+   "ISK": {
+    "perUsd": 126.84,
+    "change1dPct": 0.24,
+    "change30dPct": 4.47
+   },
+   "NOK": {
+    "perUsd": 9.9514,
+    "change1dPct": 0.91,
+    "change30dPct": 7.84
+   },
+   "TRY": {
+    "perUsd": 50.9971,
+    "change1dPct": 0.22,
+    "change30dPct": 1.95
+   },
+   "AUD": {
+    "perUsd": 1.5225,
+    "change1dPct": 0.74,
+    "change30dPct": 6.8
+   },
+   "BRL": {
+    "perUsd": 5.7035,
+    "change1dPct": 1.44,
+    "change30dPct": 4.36
+   },
+   "CAD": {
+    "perUsd": 1.4269,
+    "change1dPct": 0.07,
+    "change30dPct": 2.39
+   },
+   "CNY": {
+    "perUsd": 6.6706,
+    "change1dPct": 0.18,
+    "change30dPct": -0.03
+   },
+   "HKD": {
+    "perUsd": 7.8338,
+    "change1dPct": 0.01,
+    "change30dPct": -0.15
+   },
+   "IDR": {
+    "perUsd": 18406.2,
+    "change1dPct": 0.01,
+    "change30dPct": 1.53
+   },
+   "ILS": {
+    "perUsd": 3.2856,
+    "change1dPct": 0.58,
+    "change30dPct": 3.87
+   },
+   "INR": {
+    "perUsd": 92.9794,
+    "change1dPct": 0.01,
+    "change30dPct": -1.76
+   },
+   "KRW": {
+    "perUsd": 1319.85,
+    "change1dPct": -0.12,
+    "change30dPct": -1.4
+   },
+   "MXN": {
+    "perUsd": 19.8039,
+    "change1dPct": 0.76,
+    "change30dPct": 6.21
+   },
+   "MYR": {
+    "perUsd": 4.188,
+    "change1dPct": 0.47,
+    "change30dPct": 3.05
+   },
+   "NZD": {
+    "perUsd": 1.8625,
+    "change1dPct": 0.62,
+    "change30dPct": 4.99
+   },
+   "PHP": {
+    "perUsd": 64.0802,
+    "change1dPct": -0.02,
+    "change30dPct": 0.87
+   },
+   "SGD": {
+    "perUsd": 1.2964,
+    "change1dPct": 0.2,
+    "change30dPct": 1.45
+   },
+   "THB": {
+    "perUsd": 34.0552,
+    "change1dPct": 0.71,
+    "change30dPct": 1.23
+   },
+   "ZAR": {
+    "perUsd": 17.4882,
+    "change1dPct": 0.82,
+    "change30dPct": 6.28
+   },
    "EUR": {
-    "perUsd": 0.9236,
-    "change1dPct": 0.27,
-    "change30dPct": 3.25
+    "perUsd": 0.9258,
+    "change1dPct": 0.24,
+    "change30dPct": 4.31
    }
   },
   "currencyByIso3": {
