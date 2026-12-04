@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G20 Monitor · Global economic intelligence for 217 economies</title>
+  <meta name="description" content="Live macro data, central bank policy rates, FX and AI readiness for 217 economies, with what changed and why it matters. Official data from the World Bank, IMF, OECD, BIS, ECB and FRED.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://g20-gamma.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="G20 Monitor">
+  <meta property="og:title" content="G20 Monitor · Global economic intelligence for 217 economies">
+  <meta property="og:description" content="Live macro data, policy rates, FX and AI readiness for 217 economies, with what changed and why it matters.">
+  <meta property="og:url" content="https://g20-gamma.vercel.app/">
+  <meta property="og:image" content="https://g20-gamma.vercel.app/og/default">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://g20-gamma.vercel.app/og/default">
+
+  <!-- Fallback font while Geist loads from @font-face in CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/news.css">
+  <link rel="stylesheet" href="styles/flags.css">
+  <link rel="stylesheet" href="styles/print.css">
+
+  <!-- Apply saved theme before paint to avoid flash -->
+  <script>(function(){var t=new URLSearchParams(location.search).get('theme');try{if(t==='dark'||t==='light')localStorage.setItem('g20-theme',t);}catch(e){}if((t||localStorage.getItem('g20-theme'))==='dark')document.getElementById('html-root').setAttribute('data-theme','dark');})();</script>
+
+  <!-- Config must load before everything -->
+  <script src="countries.js"></script>
+  <script src="config.js"></script>
+  <script src="scope.js"></script>
+</head>
+<body>
+
+<div class="shell" id="app">
+
+  <!-- ── Rail / Sidebar ─────────────────────────────────────────────────────── -->
+  <aside class="rail" id="rail">
+    <div class="rail__brand">
+      <div class="rail__mark">G20</div>
+      <div>
+        <div class="rail__title">Monitor <span class="badge">live</span></div>
+        <div class="rail__sub" id="rail-period">—</div>
+      </div>
+    </div>
+
+
+    <div class="rail__hdr">Browse</div>
+    <nav class="rail__nav" id="rail-nav">
+      <!-- Populated by main.js -->
+    </nav>
+
+    <div class="rail__spacer"></div>
+
+    <div class="rail__foot">
+      <button class="dark-toggle" id="dark-toggle" onclick="toggleDarkMode()" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <!-- Sun (shown in light mode) -->
+        <svg class="dark-toggle__icon dark-toggle__icon--sun" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="8" cy="8" r="3.2"/>
+          <path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.5 3.5l1 1M11.5 11.5l1 1M11.5 3.5l1-1M3.5 11.5l-1 1"/>
+        </svg>
+        <!-- Moon (shown in dark mode) -->
+        <svg class="dark-toggle__icon dark-toggle__icon--moon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M13 9.5A6 6 0 016.5 3 6 6 0 100 13a6 6 0 006.5-3.5z"/>
+        </svg>
+      </button>
+      <div class="rail__userbox">
+        <div class="rail__avatar">G20</div>
+        <div>
+          <div class="rail__user-name">Public viewer</div>
+          <div class="rail__user-sub" id="data-status">Loading data…</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile rail backdrop -->
+  <div class="rail-backdrop" id="rail-backdrop" onclick="toggleMobileMenu()"></div>
+
+  <!-- ── Main column ────────────────────────────────────────────────────────── -->
+  <div class="main-col" id="main-col">
+
+    <!-- Command bar -->
+    <header class="cmdbar" id="cmdbar">
+      <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M2 4h12M2 8h12M2 12h12"/>
+        </svg>
+      </button>
+      <div class="crumbs" id="crumbs">
+        <span>Monitor</span>
+        <span class="sep">/</span>
+        <span class="here" id="crumb-page">Overview</span>
+      </div>
+      <div class="cmd-spacer" style="flex:1"></div>
+      <div class="cmd-actions">
+        <label class="scope-pick" title="Which economies every page covers">
+          <span class="scope-pick__lbl">Scope</span>
+          <select class="pill-btn scope-select" id="scope-select" onchange="Scope.set(this.value)" aria-label="Economies in scope"></select>
+        </label>
+        <div class="live-pill">
+          <span class="dot"></span>
+          <span id="live-time">Live · —</span>
+        </div>
+        <button class="pill-btn qs-btn" id="qs-btn" onclick="openQuickSearch()" title="Find any economy (press /)" aria-haspopup="dialog"><span class="qs-btn__lbl">Find economy</span><kbd class="qs-kbd">/</kbd></button>
+        <div class="share-wrap">
+          <button class="pill-btn share-btn" id="share-btn" onclick="toggleShareMenu()" aria-haspopup="menu" aria-expanded="false" title="Share this view or download a one-page brief"><span class="share-btn__lbl">Share</span></button>
+          <div class="share-menu" id="share-menu" role="menu" hidden></div>
+        </div>
+        <button class="pill-btn" id="present-btn" onclick="togglePresentMode()" aria-pressed="false" title="Larger text and charts for screen sharing">Present</button>
+        <button class="ask-btn" id="ask-btn" onclick="toggleAgentDrawer()">
+          <svg class="ai-glyph" viewBox="0 0 14 14" fill="currentColor">
+            <path d="M7 0l1.5 3.5L12 5 8.5 6.5 7 10 5.5 6.5 2 5l3.5-1.5z"/>
+          </svg>
+          Ask AI
+        </button>
+      </div>
+    </header>
+
+    <!-- Daily market layer (data/realtime.json) — built by components/markets.js -->
+    <div class="news-strip market-strip" id="market-strip" hidden aria-label="Daily official market references"></div>
+
+    <!-- Page root — content swapped by router -->
+    <div id="page-root" style="flex:1">
+      <div class="loading-spinner">
+        <div class="spinner"></div>
+        <span>Fetching World Bank &amp; IMF data…</span>
+      </div>
+    </div>
+
+    <!-- News strip (footer) -->
+    <div class="news-strip" id="news-strip">
+      <div class="news-strip__lbl">
+        <span class="news-strip__dot"></span>
+        Wires
+      </div>
+      <div class="news-strip__track" id="news-strip-track">
+        <span class="news-strip__item" style="color:rgba(245,245,242,0.3)">Loading headlines…</span>
+      </div>
+    </div>
+
+  </div><!-- /.main-col -->
+
+</div><!-- /.shell -->
+
+<!-- ── Agent drawer ────────────────────────────────────────────────────────────── -->
+<div class="agent-drawer-backdrop" id="agent-drawer-backdrop" onclick="toggleAgentDrawer()"></div>
+<aside class="agent-drawer" id="agent-drawer">
+  <div class="agent-head">
+    <div class="agent-head-title">
+      <svg class="agent-head-icon" width="16" height="16" viewBox="0 0 14 14" fill="currentColor">
+        <path d="M7 0l1.5 3.5L12 5 8.5 6.5 7 10 5.5 6.5 2 5l3.5-1.5z"/>
+      </svg>
+      AI Economic Analyst
+    </div>
+    <button class="agent-close" onclick="toggleAgentDrawer()" aria-label="Close">×</button>
+  </div>
+  <div class="agent-input-area">
+    <input class="agent-input" id="agent-input" type="text"
+      placeholder="Ask about any economy…"
+      onkeydown="if(event.key==='Enter') sendAgentQuestion()">
+    <button class="agent-send" id="agent-send" onclick="sendAgentQuestion()">Ask</button>
+  </div>
+  <div class="agent-body" id="agent-body"></div>
+  <div class="agent-foot">
+    <div class="agent-suggested">
+      <label>Suggested</label>
+      <button class="agent-sq" onclick="askSuggested(this)">Show me the G20 fiscal health overview — debt, deficits, and tax revenue.</button>
+      <button class="agent-sq" onclick="askSuggested(this)">Compare India, China, and USA economic performance.</button>
+      <button class="agent-sq" onclick="askSuggested(this)">What does the outlook say about India's growth through 2027, and how reliable is that projection?</button>
+      <button class="agent-sq" onclick="askSuggested(this)">If Japan's debt costs rise, what are the implications for other major economies?</button>
+    </div>
+  </div>
+</aside>
+
+<!-- Scripts — order matters: config → data → atoms → motion → components → main -->
+<script src="data.js"></script>
+<script src="components/units.js"></script>
+<script src="components/atoms.js"></script>
+<script src="components/motion.js"></script>
+<script src="components/overview.js"></script>
+<script src="oecd-outlook.js"></script>
+<script src="country-text.js"></script>
+<script src="components/country.js"></script>
+<script src="compare-text.js"></script>
+<script src="components/compare.js"></script>
+<script src="components/prosperity.js"></script>
+<script src="components/ai-economy.js"></script>
+<script src="components/flags.js"></script>
+<script src="components/news.js"></script>
+<script src="components/about.js"></script>
+<script src="components/projections.js"></script>
+<script src="components/analysis.js"></script>
+<script src="components/risk-core.js"></script>
+<script src="components/insights.js"></script>
+<script src="components/worldmap.js"></script>
+<script src="components/markets.js"></script>
+<script src="components/whatchanged.js"></script>
+<script src="components/tour.js"></script>
+<script src="components/share.js"></script>
+<!-- Forecast model + yield-curve term spread (generated offline) + inference -->
+<script src="forecast-model.js"></script>
+<script src="term-spread.js"></script>
+<script src="components/forecast.js"></script>
+<script src="main.js"></script>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<!-- Chart.js datalabels plugin — value labels on bar charts -->
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <div class="qs-backdrop" id="qs-backdrop" hidden onclick="closeQuickSearch()"></div>
+  <div class="panel qs" id="qs" role="dialog" aria-label="Find an economy" hidden>
+    <div class="qs__input filter-bar" style="margin:0"><input id="qs-input" type="search" placeholder="Type a country, ISO code or region…" autocomplete="off" aria-label="Find an economy"></div>
+    <div class="qs__list" id="qs-list" role="listbox"></div>
+    <div class="qs__hint">↑ ↓ to move · Enter to open profile · Esc to close</div>
+  </div>
+</body>
+</html>
