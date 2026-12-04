@@ -1,4 +1,4 @@
-// UI helpers — formatting, icons, colour utilities.
+// UI helpers — formatting, icons, color utilities.
 
 (function (global) {
   const ICON_PATHS = {
@@ -23,7 +23,7 @@
     return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="${d}"/></svg>`;
   }
 
-  // Deterministic hash 1–8 for avatar colour palette.
+  // Deterministic hash 1–8 for avatar color palette.
   function colorHash(name) {
     if (!name) return 1;
     let h = 0;

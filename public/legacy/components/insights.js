@@ -222,8 +222,8 @@
       ];
     });
 
-    const p = `${PEER_CAP()} median youth unemployment is ${pct(med)}. ${critical.length > 0 ? `${critical.map(c => esc(cname(c.iso3))).join(', ')} exceed the 25% critical threshold, indicating significant structural barriers to youth employment.` : `No ${PEER()} economy currently exceeds the 25% critical threshold.`} Youth unemployment typically runs 2-3× the adult rate; ratios above 3× signal skill mismatch or labour market rigidities.`;
-    return wrap(`Youth Unemployment Across ${PEER_IN()}`, `<p class="ins-p">${p}</p>` + table(['', 'Economy', 'Youth Unemp.', 'Adult Unemp.', 'Ratio', 'Year'], rows), 'World Bank (ILO modelled estimates)');
+    const p = `${PEER_CAP()} median youth unemployment is ${pct(med)}. ${critical.length > 0 ? `${critical.map(c => esc(cname(c.iso3))).join(', ')} exceed the 25% critical threshold, indicating significant structural barriers to youth employment.` : `No ${PEER()} economy currently exceeds the 25% critical threshold.`} Youth unemployment typically runs 2-3× the adult rate; ratios above 3× signal skill mismatch or labor market rigidities.`;
+    return wrap(`Youth Unemployment Across ${PEER_IN()}`, `<p class="ins-p">${p}</p>` + table(['', 'Economy', 'Youth Unemp.', 'Adult Unemp.', 'Ratio', 'Year'], rows), 'World Bank (ILO modeled estimates)');
   }
 
   // ── Insight: Trade & Investment ───────────────────────────────────────────────

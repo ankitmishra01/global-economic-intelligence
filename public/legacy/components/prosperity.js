@@ -30,7 +30,7 @@ let _prosperityMode = 'ppp';
 // Tracked chart instance so we can destroy before re-creating on toggle
 let _prosperityChartInst = null;
 
-// Wider scopes: filters so the chart stays readable (G20 keeps every economy labelled).
+// Wider scopes: filters so the chart stays readable (G20 keeps every economy labeled).
 // State lives in the query string (pr_top, pr_reg, pr_inc, pr_q) so a view can be shared.
 const PROS_TOPS = [20, 30, 50, 0]; // 0 = all
 function prosReadFilters() {
@@ -107,7 +107,7 @@ function renderProsperity() {
     <div><b>Across</b> income per person, adjusted for living costs (PPP). Further right = richer.</div>
     <div><b>Up</b> average real GDP growth over ${PROS_GROWTH_FROM}–${PROS_GROWTH_TO}. Higher = growing faster.</div>
     <div><b>Dashed lines</b> ${PEER()} medians, splitting the map into four groups.</div>
-    <div><b>Bubble size</b> population.${inG20 ? '' : ' Grey dots are economies outside the current Top view; hover any dot for details.'}</div>
+    <div><b>Bubble size</b> population.${inG20 ? '' : ' Gray dots are economies outside the current Top view; hover any dot for details.'}</div>
   </div>
 
   <div class="panel mb-20">
@@ -172,7 +172,7 @@ function mountProsperityChart(mode) {
   }).filter(Boolean);
 
   // Filters (wider scopes only): region / income narrow the pool; Top-N by GDP picks the
-  // coloured, labelled economies; the rest of the pool stays as grey context dots.
+  // colored, labeled economies; the rest of the pool stays as gray context dots.
   const pool = inG20 ? all : all.filter(d => (!f.regions.size || f.regions.has(d.regionCode)) && (!f.incomes.size || f.incomes.has(d.incomeCode)));
   const byGdp = [...pool].sort((a, b) => b.gdp - a.gdp);
   const topSet = new Set((inG20 || !f.top ? byGdp : byGdp.slice(0, f.top)).map(d => d.iso3));
@@ -210,7 +210,7 @@ function mountProsperityChart(mode) {
     ? `showing all ${econ(pool.length)}`
     : `showing top ${Math.min(f.top, pool.length)}${extra ? ` + ${extra} highlighted` : ''} of ${econ(pool.length)}`;
 
-  // Group by region for datasets (focus economies); grey context dots last
+  // Group by region for datasets (focus economies); gray context dots last
   const focus = data.filter(d => d.focus);
   const regions = [...new Set(focus.map(d => d.region))];
   const datasets = regions.map(region => {
@@ -406,7 +406,7 @@ function mountProsperityChart(mode) {
   const quadrants = [
     { label: 'Rich and growing',   cls: 'v-pos',  desc: 'Above-median income and above-median growth.', test: d => d.ppp >= medPPP && d.y >= medGrowth },
     { label: 'Catching up',        cls: '',       desc: 'Poorer, but growing faster than the median, so the income gap is closing.', test: d => d.ppp < medPPP  && d.y >= medGrowth },
-    { label: 'Rich, slow-growing', cls: 'v-warn', desc: 'High income but below-median growth, typical of ageing advanced economies.', test: d => d.ppp >= medPPP && d.y < medGrowth  },
+    { label: 'Rich, slow-growing', cls: 'v-warn', desc: 'High income but below-median growth, typical of aging advanced economies.', test: d => d.ppp >= medPPP && d.y < medGrowth  },
     { label: 'Falling behind',     cls: 'v-neg',  desc: 'Below-median income and growth, so the gap with richer peers is widening.', test: d => d.ppp < medPPP  && d.y < medGrowth  },
   ];
   document.getElementById('quadrant-table').innerHTML = quadrants.map(q => {

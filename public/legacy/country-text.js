@@ -1,9 +1,9 @@
-// Country analysis text: five sections (growth, prices and labour, public finances, external,
+// Country analysis text: five sections (growth, prices and labor, public finances, external,
 // outlook and risks), written to the house style in github.com/ankitmishra01/economic-writing-style:
 //   - each section opens with one sentence that states its finding;
 //   - every figure carries its year and a comparison (peer average, the economy's own past, or a
 //     benchmark);
-//   - outturns are in the past tense, projections are labelled with the institution and edition,
+//   - outturns are in the past tense, projections are labeled with the institution and edition,
 //     and the house model is kept in its own sentence;
 //   - recommendations use "should" and are tied to a stated threshold.
 // Deterministic: built only from the values handed in, so the text always matches the data.
@@ -68,17 +68,20 @@
 
     const grAvg = avg('GDP_GROWTH');
     const recs = []; // recommendations collected across sections, used in the close
+    // Each section's finding. The page shows it as the section heading; the saved briefs keep it as the first sentence.
+    const leads = [null, null, null, null, null];
+    const setLead = (i, arr, text) => { leads[i] = text; arr.push(b(text)); };
 
     // ── 0. Growth ───────────────────────────────────────────────────────────────
     const s0 = [];
     if (gr) {
       const own10 = ownAvg('GDP_GROWTH', 10);
       const relPeer = grAvg != null ? vs(gr.value, grAvg, 0.4, `the ${peer} average`) : null;
-      const relOwn = own10 ? vs(gr.value, own10.value, 0.4, 'its own ten-year average') : null;
+      const relOwn = own10 ? vs(gr.value, own10.value, 0.4, 'its own 10-year average') : null;
       let lead = `${name}'s economy ${gr.value < 0 ? 'contracted' : 'grew'} by ${pct(Math.abs(gr.value))} in ${when(gr)}`;
       if (relPeer && relOwn) lead += `, ${relPeer} and ${relOwn}`;
       else if (relPeer) lead += `, ${relPeer}`;
-      s0.push(b(`${lead}.`));
+      setLead(0, s0, (`${lead}.`));
     }
     if (gdp) {
       const r = rank('GDP');
@@ -99,7 +102,7 @@
         s0.push(`Growth averaged ${b(spct(a))} a year in 2015 to 2019 and ${b(spct(c))} in 2022 to ${gr.year}, leaving out the 2020 fall and the 2021 rebound. The economy has therefore grown ${Math.abs(c - a) < 0.3 ? 'at about its pre-pandemic pace' : c > a ? `${pts(c - a)} a year faster than before the pandemic` : `${pts(c - a)} a year slower than before the pandemic`}.`);
       } else if (own5 && own10) {
         const d = own5.value - own10.value;
-        s0.push(`Over the past five years growth has averaged ${b(spct(own5.value))} a year, against ${spct(own10.value)} over the past ten, so the recent pace is ${Math.abs(d) < 0.3 ? 'close to' : d > 0 ? 'faster than' : 'slower than'} the longer trend.`);
+        s0.push(`Over the past five years growth has averaged ${b(spct(own5.value))} a year, against ${spct(own10.value)} over the past 10, so the recent pace is ${Math.abs(d) < 0.3 ? 'close to' : d > 0 ? 'faster than' : 'slower than'} the longer trend.`);
       }
       const prev = at('GDP_GROWTH', gr.year - 1);
       if (fin(prev) && !gr.period && Math.abs(gr.value - prev) >= 0.3) s0.push(`The ${gr.year} rate was ${pts(gr.value - prev)} ${gr.value > prev ? 'higher' : 'lower'} than the ${spct(prev)} recorded in ${gr.year - 1}.`);
@@ -156,13 +159,13 @@
       s0.push(`${s}.`);
     }
 
-    // ── 1. Prices and labour ────────────────────────────────────────────────────
+    // ── 1. Prices and labor ────────────────────────────────────────────────────
     const s1 = [];
     if (inf || une) {
       const bits = [];
       if (inf) bits.push(`inflation was ${pct(inf.value)} in ${when(inf)}`);
       if (une) { const a = avg('UNEMPLOYMENT'); bits.push(`unemployment was ${pct(une.value)}${une.year !== (inf && inf.year) ? ` in ${when(une)}` : ''}${a != null ? `, ${vs(une.value, a, 0.5, `the ${peer} average`)}` : ''}`); }
-      s1.push(b(`${cap(bits.join(' and '))}.`));
+      setLead(1, s1, (`${cap(bits.join(' and '))}.`));
       if (inf && inf.value > 4) s1.push(`That rate of inflation is above the 2% to 4% range that most inflation-targeting central banks aim for.`);
       else if (inf && inf.value < 1) s1.push(`That rate of inflation is below the 2% that many central banks target.`);
     }
@@ -226,7 +229,7 @@
     }
     if (flf) {
       const a = avg('FEMALE_LFP'), back = ago('FEMALE_LFP', 10);
-      let s = `Female labour force participation was ${b(pct(flf.value))} in ${flf.year}`;
+      let s = `Female labor force participation was ${b(pct(flf.value))} in ${flf.year}`;
       if (a != null) s += `, ${vs(flf.value, a, 2, `the ${peer} average of ${pct(a)}`)}`;
       if (back && Math.abs(back.delta) >= 2) s += `, ${back.delta > 0 ? 'up' : 'down'} from ${pct(back.value)} in ${back.year}`;
       s1.push(`${s}.`);
@@ -241,7 +244,7 @@
       const level = debt.value > 100 ? 'above 100% of GDP' : debt.value > 60 ? 'above 60% of GDP' : 'below 60% of GDP';
       let lead = `Government debt was ${pct(debt.value, 0)} of GDP in ${when(debt)}, ${level}`;
       if (back5 && Math.abs(back5.delta) >= 3) lead += ` and ${back5.delta > 0 ? 'higher' : 'lower'} than five years earlier`;
-      s2.push(b(`${lead}.`));
+      setLead(2, s2, (`${lead}.`));
       const a = avg('DEBT_GDP'), r = rank('DEBT_GDP');
       let s = `Gross government debt stood at ${b(`${pct(debt.value, 0)} of GDP`)} in ${when(debt)}`;
       if (a != null) s += `, against a ${peer} average of ${pct(a, 0)}`;
@@ -303,13 +306,13 @@
       s2.push(`${cap(parts.join(' and '))}.`);
     }
     if (debt && fbal && debt.value > 90 && fbal.value < -3) {
-      s2.push(`With debt above 90% of GDP and a deficit beyond 3%, the government should set out a dated plan to narrow the deficit, so that the debt ratio stops rising before interest costs take a larger share of the budget.`);
+      s2.push(`For an economy with debt above 90% of GDP and a deficit beyond 3%, the priority is the debt path: the government should set out a dated plan to narrow the deficit, so that the ratio stops rising before interest costs take a larger share of the budget.`);
       recs.push({ w: 3, text: `narrow a deficit of ${pct(Math.abs(fbal.value))} of GDP while debt is ${pct(debt.value, 0)} of GDP` });
     } else if (fbal && fbal.value < -5) {
-      s2.push(`A deficit of this size adds to debt quickly. The government should narrow it over the next few years while growth allows.`);
+      s2.push(`For an economy with a deficit above 5% of GDP, debt builds quickly. The government should narrow the deficit over the next few years while growth allows.`);
       recs.push({ w: 3, text: `narrow a deficit of ${pct(Math.abs(fbal.value))} of GDP` });
     } else if (debt && debt.value < 60 && (!fbal || fbal.value > -3)) {
-      s2.push(`With debt below 60% of GDP${fbal ? ' and the deficit within 3%' : ''}, the government has room to support the economy in a downturn without putting the debt path at risk.`);
+      s2.push(`For an economy with debt below 60% of GDP${fbal ? ' and a deficit within 3%' : ''}, the government has room to support the economy in a downturn without putting the debt path at risk.`);
     }
 
     // ── 3. External ─────────────────────────────────────────────────────────────
@@ -318,7 +321,7 @@
       const own5 = ownAvg('CURRENT_ACC', 5);
       let lead = `${name} ran a current account ${ca.value >= 0 ? 'surplus' : 'deficit'} of ${pct(Math.abs(ca.value))} of GDP in ${when(ca)}`;
       if (own5) lead += `, ${Math.abs(ca.value - own5.value) < 0.5 ? 'in line with' : ca.value > own5.value ? 'a stronger position than' : 'a weaker position than'} its five-year average of ${spct(own5.value)}`;
-      s3.push(b(`${lead}.`));
+      setLead(3, s3, (`${lead}.`));
       if (gdp && Math.abs(gdp.year - ca.year) <= 1 && Math.abs(ca.value) >= 0.3) s3.push(`In money terms the ${ca.value >= 0 ? 'surplus' : 'deficit'} was about ${b(usd(Math.abs(ca.value) / 100 * gdp.value))}.`);
       const last10 = S('CURRENT_ACC').filter((d) => d.year > ca.year - 10 && d.year <= ca.year);
       if (last10.length >= 6) {
@@ -329,9 +332,9 @@
       }
     }
     if (trade) {
-      const a = avg('TRADE_GDP'), back = ago('TRADE_GDP', 10);
-      let s = `Trade in goods and services equalled ${b(pct(trade.value, 0))} of GDP in ${trade.year}`;
-      if (a != null) s += `, ${vs(trade.value, a, 5, `the ${peer} average of ${pct(a, 0)}`)}`;
+      const a = med('TRADE_GDP'), back = ago('TRADE_GDP', 10); // median: trade hubs distort the mean
+      let s = `Trade in goods and services equaled ${b(pct(trade.value, 0))} of GDP in ${trade.year}`;
+      if (a != null) s += `, ${vs(trade.value, a, 5, `the ${peer} median of ${pct(a, 0)}`)}`;
       if (back && Math.abs(back.delta) >= 4) s += `, ${back.delta > 0 ? 'up' : 'down'} from ${pct(back.value, 0)} in ${back.year}`;
       s3.push(`${s}.`);
       const tr = rank('TRADE_GDP');
@@ -347,9 +350,9 @@
       if (trade.value > 100) s3.push(`With trade larger than GDP, a change in foreign demand or in tariffs passes through to output quickly.`);
     }
     if (fdi) {
-      const a = avg('FDI_INFLOWS'), own5 = ownAvg('FDI_INFLOWS', 5);
+      const a = med('FDI_INFLOWS'), own5 = ownAvg('FDI_INFLOWS', 5); // median: financial centers distort the mean
       let s = `Net inflows of foreign direct investment were ${b(pct(fdi.value))} of GDP in ${fdi.year}`;
-      if (a != null) s += `, ${vs(fdi.value, a, 0.5, `the ${peer} average of ${pct(a)}`)}`;
+      if (a != null) s += `, ${vs(fdi.value, a, 0.5, `the ${peer} median of ${pct(a)}`)}`;
       if (own5) s += `, with a five-year average of ${pct(own5.value)}`;
       s3.push(`${s}.`);
       if (gdp && Math.abs(gdp.year - fdi.year) <= 1 && fdi.value > 0) s3.push(`That is about ${usd(fdi.value / 100 * gdp.value)} of long-term foreign capital in the year.`);
@@ -374,17 +377,17 @@
     if (g2 != null) {
       const ref2 = eoRef('growth', eoBase + 1);
       const dir = gr && !gr.period ? (g2 > gr.value + 0.3 ? 'faster than' : g2 < gr.value - 0.3 ? 'slower than' : 'close to') : null;
-      s4.push(b(`The OECD projects growth of ${pct(g2)} in ${eoYr(eoBase + 1)}${dir ? `, ${dir} the ${pct(gr.value)} recorded in ${gr.year}` : ''}.`));
+      setLead(4, s4, (`The OECD projects growth of ${pct(g2)} in ${eoYr(eoBase + 1)}${dir ? `, ${dir} the ${pct(gr.value)} recorded in ${gr.year}` : ''}.`));
       const path = [[eoBase, g1], [eoBase + 1, g2], [eoBase + 2, g3]].filter((x) => x[1] != null).map(([y, v]) => `${b(spct(v))} in ${eoYr(y)}`);
       let s = `The ${eoName} puts real GDP growth at ${list(path)}`;
       const w2 = ctx.outlook.areas.W && ctx.outlook.areas.W.growth && ctx.outlook.areas.W.growth[eoBase + 1];
       if (ref2 != null && iso3 !== 'OECD') s += `, against ${pct(ref2)} for the OECD area${fin(w2) ? ` and ${pct(w2)} for the world` : ''} in ${eoBase + 1}`;
       s4.push(`${s}.`);
       const own10g = ownAvg('GDP_GROWTH', 10);
-      if (own10g && Math.abs(g2 - own10g.value) >= 0.3) s4.push(`The ${eoYr(eoBase + 1)} projection is ${pts(g2 - own10g.value)} ${g2 > own10g.value ? 'above' : 'below'} ${name}'s ten-year average growth of ${spct(own10g.value)}.`);
+      if (own10g && Math.abs(g2 - own10g.value) >= 0.3) s4.push(`The ${eoYr(eoBase + 1)} projection is ${pts(g2 - own10g.value)} ${g2 > own10g.value ? 'above' : 'below'} ${name}'s 10-year average growth of ${spct(own10g.value)}.`);
       if (g1 != null && g3 != null && gr && !gr.period && gr.year === eoBase - 1) {
         const cum = ((1 + g1 / 100) * (1 + g2 / 100) * (1 + g3 / 100) - 1) * 100;
-        s4.push(`If the projections hold, output in ${eoYr(eoBase + 2)} would be about ${b(pct(Math.abs(cum)))} ${cum >= 0 ? 'above' : 'below'} its ${gr.year} level.`);
+        s4.push(`On the OECD baseline, output in ${eoYr(eoBase + 2)} would be about ${b(pct(Math.abs(cum)))} ${cum >= 0 ? 'above' : 'below'} its ${gr.year} level.`);
       }
       if (g1 != null && g3 != null && Math.abs(g3 - g1) >= 0.4) s4.push(`On these projections growth ${g3 > g1 ? 'strengthens' : 'slows'} by ${pts(g3 - g1)} between ${eoYr(eoBase)} and ${eoYr(eoBase + 2)}.`);
       const i2 = eoVal('inflation', eoBase + 1), u2 = eoVal('unemployment', eoBase + 1);
@@ -392,10 +395,10 @@
       if (i2 != null) extra.push(`consumer price inflation at ${pct(i2)}`);
       if (u2 != null) extra.push(`unemployment at ${pct(u2)}`);
       if (extra.length) s4.push(`For ${eoYr(eoBase + 1)} the OECD sees ${extra.join(' and ')}.`);
-      s4.push(`These projections were published in ${ctx.outlook.editionLabel}. The OECD revises them twice a year, so they should be read as the central case at that date and not as a fixed path.`);
+      s4.push(`These projections are the OECD's baseline, published in ${ctx.outlook.editionLabel}${ctx.outlook.assumptions ? `. They assume ${ctx.outlook.assumptions}` : ''}. The OECD revises them twice a year, so they are the central case at that date and not a fixed path.`);
     } else if (gr) {
       const own5 = ownAvg('GDP_GROWTH', 5);
-      s4.push(b(`No OECD projection is published for ${name}, so the outlook here rests on the latest outturns${ctx.model ? ' and the house model' : ''}.`));
+      setLead(4, s4, (`No OECD projection is published for ${name}, so the outlook here rests on the latest outturns${ctx.model ? ' and the house model' : ''}.`));
       if (own5) s4.push(`Growth was ${spct(gr.value)} in ${when(gr)}, against a five-year average of ${spct(own5.value)}.`);
     }
     if (projLast && debt && projLast.year > debt.year) {
@@ -413,19 +416,25 @@
     const yc = ctx.curve, frag = ctx.fragility;
     if (yc && yc.covered && fin(yc.spread)) {
       const inv = yc.spread <= -0.25;
-      s4.push(`The yield curve (ten-year minus three-month rates) is ${yc.label} at ${b(`${yc.spread >= 0 ? '+' : '−'}${Math.abs(yc.spread).toFixed(2)} percentage points`)}. ${inv ? 'An inverted curve has come before past downturns, so it deserves attention.' : 'A positive slope is the usual state when markets expect growth to continue.'} We make no recession-probability claim from annual data.`);
+      s4.push(`The yield curve (10-year minus three-month rates) is ${yc.label} at ${b(`${yc.spread >= 0 ? '+' : '−'}${Math.abs(yc.spread).toFixed(2)} percentage points`)}. ${inv ? 'An inverted curve has come before past downturns, so it deserves attention.' : 'A positive slope is the usual state when markets expect growth to continue.'} We make no recession-probability claim from annual data.`);
     }
     if (frag && fin(frag.score)) {
       s4.push(`Our fragility score is ${b(`${frag.score} out of 100`)} (${frag.label})${frag.signals && frag.signals.length ? `, driven by ${list(frag.signals.slice(0, 2).map((x) => { const s = String(x); return s.charAt(0).toLowerCase() + s.slice(1); }))}` : ''}.`);
     }
+    // Risks: direction first, then each risk with its mechanism (OECD and IMF practice).
     const risks = [];
-    if (inf && inf.value > 15) risks.push(`inflation of ${pct(inf.value)}`);
-    else if (inf && inf.value > 5) risks.push(`inflation of ${pct(inf.value)}, above most central bank targets`);
-    if (gr && gr.value < 0) risks.push(`a contraction of ${pct(Math.abs(gr.value))} in ${when(gr)}`);
-    if (debt && debt.value > 100) risks.push(`government debt of ${pct(debt.value, 0)} of GDP`);
-    if (fbal && fbal.value < -5) risks.push(`a fiscal deficit of ${pct(Math.abs(fbal.value))} of GDP`);
-    if (ca && ca.value < -4) risks.push(`a current account deficit of ${pct(Math.abs(ca.value))} of GDP`);
-    if (une && une.value > 8) risks.push(`unemployment of ${pct(une.value)}`);
+    if (inf && inf.value > 15) risks.push(`inflation of ${pct(inf.value)}, which erodes real incomes and makes long-term contracts hard to price`);
+    else if (inf && inf.value > 5) risks.push(`inflation of ${pct(inf.value)}, which cuts real incomes and may call for tighter monetary policy`);
+    if (gr && gr.value < 0) risks.push(`the contraction of ${pct(Math.abs(gr.value))} in ${when(gr)}, which lowers tax revenue and tends to raise unemployment with a lag`);
+    if (debt && debt.value > 100) risks.push(`government debt of ${pct(debt.value, 0)} of GDP, which leaves less room to respond to the next shock and raises exposure to higher interest rates`);
+    if (fbal && fbal.value < -5) risks.push(`a fiscal deficit of ${pct(Math.abs(fbal.value))} of GDP, which adds to debt in every year it persists`);
+    if (ca && ca.value < -4) risks.push(`a current account deficit of ${pct(Math.abs(ca.value))} of GDP, which depends on foreign financing staying available`);
+    if (une && une.value > 8) risks.push(`unemployment of ${pct(une.value)}, which holds back household spending`);
+    const riskLine = (() => {
+      if (!risks.length) return (gr || inf || debt) ? `On the indicators on this page, risks are broadly balanced. None crosses the thresholds used here to flag risk: inflation above 5%, debt above 100% of GDP, a fiscal deficit above 5%, a current account deficit above 4% or unemployment above 8%.` : '';
+      const top = risks.slice(0, 3), nth = ['The first', 'The second', 'The third'];
+      return `On the indicators on this page, risks are tilted to the downside. ${top.length === 1 ? `The main one is ${top[0]}.` : top.map((r, i) => `${nth[i]} is ${r}.`).join(' ')}`;
+    })();
     // Where the economy sits among its peers on five headline measures.
     const standing = [['GDP_GROWTH', 'growth', true], ['INFLATION', 'inflation', false], ['UNEMPLOYMENT', 'unemployment', false], ['DEBT_GDP', 'government debt', false], ['CURRENT_ACC', 'the current account balance', true]]
       .map(([k, label, highIsGood]) => { const r = rank(k); if (!r || r.of < 8) return null; const share = (r.rank - 0.5) / r.of; const good = highIsGood ? share <= 0.25 : share >= 0.75; const bad = highIsGood ? share >= 0.75 : share <= 0.25; return { label, good, bad, of: r.of }; })
@@ -437,9 +446,9 @@
       if (weak.length) parts.push(`in the worse-placed quarter for ${list(weak)}`);
       s4.push(`Against the ${standing[0].of} economies in the ${peer} comparison, ${name} sits ${parts.join(' and ')}.`);
     } else if (standing.length >= 3) s4.push(`Against the ${standing[0].of} economies in the ${peer} comparison, ${name} sits in the middle half on growth, inflation, unemployment, debt and the current account.`);
-    if (risks.length === 1) s4.push(`The main risk in the data is ${risks[0]}.`);
-    else if (risks.length) s4.push(`The main risks in the data are ${list(risks.slice(0, 3))}.`);
-    else if (gr || inf || debt) s4.push(`None of the indicators above crosses the thresholds this page uses to flag risk: inflation above 5%, debt above 100% of GDP, a fiscal deficit above 5%, a current account deficit above 4% or unemployment above 8%.`);
+    const upside = fc && fin(fc.modelForecast) && eoVal('growth', fc.targetYear) != null && fc.modelForecast - eoVal('growth', fc.targetYear) >= 0.3
+      ? ` On the upside, our model points to faster growth in ${fc.targetYear} than the OECD baseline.` : '';
+    if (riskLine) s4.push(riskLine + upside);
     if (rd) {
       const a = avg('RD_EXP');
       s4.push(`For longer-term growth, research and development spending was ${b(pct(rd.value, 2))} of GDP in ${rd.year}${a != null ? `, ${vs(rd.value, a, 0.2, `the ${peer} average of ${pct(a, 2)}`)}` : ''}.`);
@@ -479,6 +488,9 @@
     return {
       headline,
       sections: [s0, s1, s2, s3, s4].map((s) => s.join(' ') || none),
+      // For the page: the finding as a heading, and the rest of the section as the body.
+      leads,
+      bodies: [s0, s1, s2, s3, s4].map((s, i) => (leads[i] ? s.slice(1) : s).join(' ') || (leads[i] ? '' : none)),
       asOf: years.length ? Math.max(...years) : null,
       usesOecd: !!eo,
     };

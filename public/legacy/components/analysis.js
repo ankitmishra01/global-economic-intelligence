@@ -11,9 +11,9 @@
   // Gross-debt decompositions are not meaningful where most debt is FX-linked
   // and CPI runs far from the GDP deflator.
   const DEBT_EXCLUDE = { ARG: 'Argentina', TUR: 'Türkiye' };
-  // China's unemployment series switches source (World Bank modelled → IMF) in
-  // 2017, so that year's change is a splice, not a labour-market move. India's
-  // splices modelled ILO estimates onto a survey-based series with a ~2 pp level
+  // China's unemployment series switches source (World Bank modeled → IMF) in
+  // 2017, so that year's change is a splice, not a labor-market move. India's
+  // splices modeled ILO estimates onto a survey-based series with a ~2 pp level
   // break in 2022, which no single-year drop can fix, so it is left out.
   const U_SPLICE = { CHN: [2017] };
   const OKUN_EXCLUDE = { IND: 'India' };
@@ -156,7 +156,7 @@
     return { rows, skipped };
   }
 
-  // ── 4. Business-cycle synchronisation ────────────────────────────────────
+  // ── 4. Business-cycle synchronization ────────────────────────────────────
   const ERAS = {
     ex:   { label: '2000–2025 excl. 2020–21', years: y => !COVID.has(y) },
     all:  { label: '2000–2025 incl. pandemic', years: () => true },
@@ -221,11 +221,11 @@
     const flat = rows.filter(r => !r.significant).map(r => r.name);
     const usa = rows.find(r => r.iso3 === 'USA');
     return `
-      <p class="an-read">${top ? `${esc(top.name)} has the most cyclical labour market: each extra point of growth cuts unemployment by about
+      <p class="an-read">${top ? `${esc(top.name)} has the most cyclical labor market: each extra point of growth cuts unemployment by about
       <b>${Math.abs(top.b).toFixed(2)} points</b>.` : ''} ${usa && usa !== top ? `The ${esc(usa.name)} sits at ${f(usa.b, 2)}, close to Okun's original estimate.` : ''}
       In ${sig.length} of ${rows.length} economies the link is statistically clear.
       ${flat.length ? `It is not in ${esc(flat.join(', '))}. There, measured unemployment barely moves with output, which fits large informal sectors,
-      labour hoarding, or adjustment through hours and wages rather than jobs.` : ''}
+      labor hoarding, or adjustment through hours and wages rather than jobs.` : ''}
       “Stall speed” is the growth rate at which unemployment holds steady, a rough read on potential growth.</p>`;
   }
 
@@ -301,7 +301,7 @@
       <a href="#an-conv" onclick="event.preventDefault();document.getElementById('an-conv').scrollIntoView({behavior:'smooth'})">1 · Convergence</a>
       <a href="#an-okun" onclick="event.preventDefault();document.getElementById('an-okun').scrollIntoView({behavior:'smooth'})">2 · Okun's law</a>
       <a href="#an-debt" onclick="event.preventDefault();document.getElementById('an-debt').scrollIntoView({behavior:'smooth'})">3 · Debt dynamics</a>
-      <a href="#an-sync" onclick="event.preventDefault();document.getElementById('an-sync').scrollIntoView({behavior:'smooth'})">4 · Cycle synchronisation</a>
+      <a href="#an-sync" onclick="event.preventDefault();document.getElementById('an-sync').scrollIntoView({behavior:'smooth'})">4 · Cycle synchronization</a>
     </nav>
   </div>
 
@@ -327,7 +327,7 @@
       <div class="an-text" id="an-okun-text">${renderOkunText(okun)}</div>
       <div id="an-okun-table">${renderOkunTable(okun)}</div>
     </div>
-    <div class="an-method">One OLS regression per economy on annual data, ${START + 1}–${END}. Bars show the slope b; whiskers its 95% interval (±1.96 s.e.). Grey = not significantly negative (|t| &lt; 2). Stall speed = −a/b, shown only where b is identified. Pandemic years are excluded by default because furlough schemes broke the usual output-jobs link. China's 2017 source switch is dropped so the splice is not read as a labour-market move. India is left out: its series joins modelled ILO estimates to a survey-based measure with a level break of about 2 points in 2022.</div>
+    <div class="an-method">One OLS regression per economy on annual data, ${START + 1}–${END}. Bars show the slope b; whiskers its 95% interval (±1.96 s.e.). Gray = not significantly negative (|t| &lt; 2). Stall speed = −a/b, shown only where b is identified. Pandemic years are excluded by default because furlough schemes broke the usual output-jobs link. China's 2017 source switch is dropped so the splice is not read as a labor-market move. India is left out: its series joins modeled ILO estimates to a survey-based measure with a level break of about 2 points in 2022.</div>
   </section>
 
   <section class="panel mb-20 an-section" id="an-debt">

@@ -111,7 +111,7 @@ function renderCountryProfile(iso3) {
 
   // Headline figures use one annual basis so they agree with the outlook,
   // rankings and G20 comparisons further down; the latest quarter is shown
-  // separately and labelled as such.
+  // separately and labeled as such.
   const ANNUAL = { annualOnly: true };
   const gdp    = window.G20Data.getLatest(iso3, 'GDP', ANNUAL);
   const gr     = window.G20Data.getLatest(iso3, 'GDP_GROWTH', ANNUAL);
@@ -227,7 +227,7 @@ function renderStanding(iso3) {
       { key: 'INFLATION',      label: 'Inflation (CPI)',     fmt: v => v.toFixed(1) + '%', good: 'low' },
       { key: 'GDP_CAPITA_PPP', label: 'GDP per capita, PPP', fmt: v => '$' + Math.round(v / 1000) + 'K', good: 'high' },
     ] },
-    { title: 'Labour market', keys: [
+    { title: 'Labor market', keys: [
       { key: 'UNEMPLOYMENT',   label: 'Unemployment',        fmt: v => v.toFixed(1) + '%', good: 'low' },
       { key: 'YOUTH_UNEMP',    label: 'Youth unemployment',  fmt: v => v.toFixed(1) + '%', good: 'low' },
       { key: 'FEMALE_LFP',     label: 'Female participation', fmt: v => v.toFixed(1) + '%', good: 'high' },
@@ -337,7 +337,7 @@ function renderCountryBrief(iso3, country, vintage, commentaryDate) {
 
   const sections = [
     { id: 0, heading: 'Economic Performance',        chartTitle: 'GDP (USD)',            chartSub: '2015–latest · WB',   canvasId: 'profile-gdp-chart',        dual: false },
-    { id: 1, heading: 'Labour Market & Prices',      chartTitle: 'Unemployment %',       chartSub: 'WB',                 canvasId: 'profile-unemp-chart',       dual: true,
+    { id: 1, heading: 'Labor Market & Prices',      chartTitle: 'Unemployment %',       chartSub: 'WB',                 canvasId: 'profile-unemp-chart',       dual: true,
       chart2Title: 'CPI Inflation %',  chart2Sub: 'WB', canvas2Id: 'profile-inflation-chart' },
     { id: 2, heading: 'Fiscal Position',             chartTitle: 'Govt Debt / GDP %',   chartSub: 'IMF',                canvasId: 'profile-debt-chart',        dual: false },
     { id: 3, heading: 'External Sector & Investment',chartTitle: 'Current Account % GDP',chartSub: 'WB',                canvasId: 'profile-ca-chart',          dual: false },
@@ -372,6 +372,7 @@ function renderCountryBrief(iso3, country, vintage, commentaryDate) {
     <div class="country-section-row" id="csrow-${s.id}">
       <div class="country-section__text">
         <div class="brief-section__hd">${s.heading}</div>
+        <div class="brief-section__claim" id="brief-claim-${s.id}"></div>
         <p class="brief-section__body" id="brief-body-${s.id}">Loading…</p>
       </div>
       <div class="country-section__chart">${chartPanel}</div>
@@ -524,10 +525,10 @@ function generateBriefContent(iso3) {
       headline: 'European Union: aggregate economic profile of 27 member states',
       sections: [
         'The European Union represents the combined economic output of 27 member states, functioning as a single-market aggregate within G20 frameworks. GDP and growth figures reflect euro area-wide averages and should be interpreted as bloc-level indicators rather than a single sovereign\'s performance.',
-        'Inflation and labour market conditions in the EU aggregate mask substantial divergence across member states, from near-full employment in Germany and the Netherlands to structurally elevated unemployment across southern member economies. The ECB\'s single monetary policy must navigate this heterogeneity.',
+        'Inflation and labor market conditions in the EU aggregate mask substantial divergence across member states, from near-full employment in Germany and the Netherlands to structurally elevated unemployment across southern member economies. The ECB\'s single monetary policy must navigate this heterogeneity.',
         'EU fiscal data aggregates 27 sovereign governments operating under the Stability and Growth Pact framework, which targets deficits below 3% of GDP and debt below 60%, thresholds that multiple member states have exceeded and that are subject to ongoing reform.',
         'As the world\'s largest trading bloc, the EU\'s external position is shaped by Germany\'s manufacturing export surplus, the energy import dependency of southern and eastern member states, and the ongoing reorientation of supply chains away from Russia following the 2022 energy crisis.',
-        (window.oecdOutlookSentence ? window.oecdOutlookSentence(window.OECD_EO, 'EA17', { html: true, subject: 'euro area' }) + ' ' : '').trimStart() + 'The EU\'s medium-term outlook centres on the twin transitions, digital and green, under the European Green Deal and industrial competitiveness agenda. Structural headwinds include demographic ageing, energy security costs, and competitive pressure from US and Chinese industrial policy in strategic technology sectors.',
+        (window.oecdOutlookSentence ? window.oecdOutlookSentence(window.OECD_EO, 'EA17', { html: true, subject: 'euro area' }) + ' ' : '').trimStart() + 'The EU\'s medium-term outlook centers on the twin transitions, digital and green, under the European Green Deal and industrial competitiveness agenda. Structural headwinds include demographic aging, energy security costs, and competitive pressure from US and Chinese industrial policy in strategic technology sectors.',
       ],
     };
   }
@@ -550,7 +551,7 @@ function generateBriefContent(iso3) {
     curve: window.computeYieldCurve ? window.computeYieldCurve(iso3) : null,
     fragility: window.computeRiskScore ? window.computeRiskScore(iso3) : null,
   });
-  return { headline: text.headline, sections: text.sections };
+  return { headline: text.headline, sections: text.bodies, claims: text.leads };
 }
 
 // ── Load saved notes on mount ─────────────────────────────────────────────────
@@ -579,6 +580,9 @@ function loadSavedNotes(iso3) {
     brief.sections.forEach((html, i) => {
       const p = document.getElementById(`brief-body-${i}`);
       if (p) p.innerHTML = html;
+      // The section's finding sits above the body as its heading (writing guide: headings are claims).
+      const c = document.getElementById(`brief-claim-${i}`);
+      if (c) c.textContent = (brief.claims && brief.claims[i]) || '';
     });
     return;
   }

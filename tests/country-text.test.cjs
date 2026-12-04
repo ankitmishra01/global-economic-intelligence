@@ -50,3 +50,16 @@ test('country text: a section with no data says so and nothing is invented', () 
   assert.deepStrictEqual(t.sections, Array(5).fill('No recent data is available for this section.'));
   assert.strictEqual(t.headline, 'Alpha');
 });
+
+test('country text: risks state a direction, are numbered and carry a mechanism; findings are returned as headings', () => {
+  const risky = buildCountryText(ctx({ latest: (k) => (k === 'INFLATION' ? { value: 9, year: 2025 } : k === 'FISCAL_BAL' ? { value: -6, year: 2025 } : latest(k)) }));
+  assert.match(risky.sections[4], /risks are tilted to the downside\. The first is inflation of 9\.0%, which cuts real incomes[^.]*\. The second is government debt of 114% of GDP, which leaves less room[^.]*\. The third is a fiscal deficit of 6\.0% of GDP, which adds to debt/);
+  const calm = buildCountryText(ctx({ latest: (k) => (k === 'DEBT_GDP' ? { value: 50, year: 2025 } : latest(k)) }));
+  assert.match(calm.sections[4], /risks are broadly balanced\. None crosses the thresholds/);
+  // The page shows each finding as the heading and the rest as the body; together they equal the saved section.
+  const t = buildCountryText(ctx());
+  assert.strictEqual(t.leads.length, 5);
+  t.leads.forEach((lead, i) => { assert.ok(lead && lead.endsWith('.')); assert.strictEqual(`${lead} ${t.bodies[i]}`.trim(), t.sections[i]); });
+  const outlook = { edition: 120, editionLabel: 'December 2026', assumptions: 'exchange rates unchanged from their levels on 9 November 2026', areas: { AAA: { growth: { 2026: 0.9, 2027: 1.5, 2028: 1.9 } } } };
+  assert.match(buildCountryText(ctx({ outlook })).sections[4], /These projections are the OECD's baseline, published in December 2026\. They assume exchange rates unchanged from their levels on 9 November 2026\./);
+});

@@ -107,7 +107,7 @@ function renderAbout() {
   <div class="panel mb-20"><div class="panel__body" style="padding:14px 20px;font-size:14px;line-height:1.75;color:var(--text-2)">
     Latest values are capped at ${window.LATEST_ACTUAL_YEAR}, and several ${window.LATEST_ACTUAL_YEAR} figures are IMF estimates rather than final outturns.
     Aggregate GDP never double counts: regional aggregates such as the EU are kept out of the economy list, and the G20 view sums its 19 countries only because the EU's output is already inside its member states.
-    The AI labour exposure and AI readiness figures come from third-party research and the AI Trajectory Index, not from the sources above.
+    The AI labor exposure and AI readiness figures come from third-party research and the AI Trajectory Index, not from the sources above.
     The free-tier AI model can be rate limited, in which case answers come from the data engine.
     Macro data refreshes monthly and market data daily, so this is not a real-time market feed.
     The Outlook projection panel covers the G20's 19 countries with roughly 25 annual observations each (the Outlook page stays on the G20 in every scope), cannot anticipate policy decisions or structural breaks, and is not advice. Scenarios are illustrative.

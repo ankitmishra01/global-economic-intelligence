@@ -6,7 +6,7 @@
   const TICK_MS = 1000;
 
   // ── Country detection (G20 names, demonyms, capitals, central banks) ──────
-  // Case-sensitive on purpose: headlines capitalise proper nouns, which keeps
+  // Case-sensitive on purpose: headlines capitalize proper nouns, which keeps
   // "turkey" (food) or "us" (pronoun) from matching.
   // Terms are curated per G20 member in the country registry (countries.js).
   const COUNTRY_TERMS = Object.fromEntries(

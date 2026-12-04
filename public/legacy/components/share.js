@@ -143,7 +143,7 @@
         ${box('Combined GDP', usd(gdp), String(year))}
         ${box('Median growth', pct(med('GDP_GROWTH'), true), 'real, annual')}
         ${box('Median inflation', pct(med('INFLATION')), 'consumer prices')}
-        ${box('Median unemployment', pct(med('UNEMPLOYMENT')), 'of labour force')}
+        ${box('Median unemployment', pct(med('UNEMPLOYMENT')), 'of labor force')}
         ${box('Median debt / GDP', Number.isFinite(med('DEBT_GDP')) ? `${Math.round(med('DEBT_GDP'))}%` : '—', 'general government')}
         ${box('Median fiscal balance', pct(med('FISCAL_BAL'), true), 'of GDP')}
         ${box('Median current account', pct(med('CURRENT_ACC'), true), 'of GDP')}

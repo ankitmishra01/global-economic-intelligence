@@ -4,7 +4,7 @@
 const AI_INDEX_URL = 'data/ai-index.json';
 const AI_TRAJECTORY_URL = 'https://raw.githubusercontent.com/ankitmishra01/ai-trajectory-index/main/data/countries.json';
 
-// IMF AI labour exposure: % of jobs highly exposed to AI displacement
+// IMF AI labor exposure: % of jobs highly exposed to AI displacement
 // Source: IMF Working Paper "Artificial Intelligence and the Future of Work" (2024)
 const AI_LABOR_EXPOSURE = {
   'United States': 60, 'Canada': 57, 'United Kingdom': 55, 'Japan': 54,
@@ -206,7 +206,7 @@ function renderAIEconomy() {
     <a href="https://ai-trajectory-index.vercel.app" target="_blank" rel="noopener">AI Trajectory Index</a>,
     covering 186 economies scored across Infrastructure, Talent, Governance, Investment, and Economic Readiness, matched to this dashboard by ISO3 code
     (<span id="ai-index-asof">loading…</span>). Economies the index does not cover are left out rather than estimated.
-    AI labour exposure (% jobs highly exposed) from IMF Working Paper "Artificial Intelligence and the Future of Work" (2024).
+    AI labor exposure (% jobs highly exposed) from IMF Working Paper "Artificial Intelligence and the Future of Work" (2024).
     GDP growth and GDP per capita PPP from World Bank Open Data via Supabase.
   </div>
 
@@ -526,7 +526,7 @@ function mountScatterChart(sorted) {
         };
       }),
       // Bubble itself is invisible — the flag is drawn on top in afterDatasetsDraw.
-      // Region colour is kept for the legend and the flag's border.
+      // Region color is kept for the legend and the flag's border.
       backgroundColor: 'transparent',
       borderColor: col.border,
       borderWidth: 0,
@@ -548,7 +548,7 @@ function mountScatterChart(sorted) {
           position: 'bottom',
           labels: {
             color: A.chartTheme().tick, font: { ...MONO, size: 12 }, boxWidth: 12, padding: 16,
-            // bubbles are transparent (flags are drawn on top), so build the swatches from the region colour
+            // bubbles are transparent (flags are drawn on top), so build the swatches from the region color
             generateLabels: chart => chart.data.datasets.map((d, i) => ({ text: d.label, fillStyle: d.borderColor, strokeStyle: d.borderColor, lineWidth: 0, hidden: !chart.isDatasetVisible(i), datasetIndex: i })),
           },
         },
@@ -570,7 +570,7 @@ function mountScatterChart(sorted) {
       },
       scales: {
         x: {
-          title: { display: true, text: 'AI labour exposure (% of jobs highly exposed)  →  more exposed', color: A.chartTheme().tick, font: { ...MONO, size: 12 } },
+          title: { display: true, text: 'AI labor exposure (% of jobs highly exposed)  →  more exposed', color: A.chartTheme().tick, font: { ...MONO, size: 12 } },
           min: 20, max: 65,
           grid: { color: chartGrid() },
           ticks: { ...tick(), callback: v => v + '%' },
@@ -659,7 +659,7 @@ function mountScatterChart(sorted) {
               ctx2.lineWidth = 1;
               ctx2.strokeRect(x, y, w, h);
             } else {
-              // Fallback while image loads: small region-coloured dot
+              // Fallback while image loads: small region-colored dot
               ctx2.fillStyle = ds.borderColor || '#94a3b8';
               ctx2.beginPath();
               ctx2.arc(meta.x, meta.y, 5, 0, Math.PI * 2);

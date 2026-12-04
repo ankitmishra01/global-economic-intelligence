@@ -1,12 +1,12 @@
 // World heat map (Chart.js + chartjs-chart-geo), shown on Overview and Prosperity
 // when the scope is wider than the G20. Built from the existing panel / sec-head
-// components and colour tokens; libraries load on first use only.
+// components and color tokens; libraries load on first use only.
 
 (function () {
   const GEO_SRC = 'https://cdn.jsdelivr.net/npm/chartjs-chart-geo@4.3.6/build/index.umd.min.js';
   const TOPO_SRC = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json';
 
-  // Indicator → colour direction. 'bad' = high is worse (red), 'good' = high is better
+  // Indicator → color direction. 'bad' = high is worse (red), 'good' = high is better
   // (blue), 'div' = diverging around zero (red below, green above).
   const MAP_INDICATORS = {
     GDP_GROWTH:     { label: 'Growth',       dir: 'div',  fmt: v => A.fmtSignedPct(v) },
@@ -60,7 +60,7 @@
       `<button class="sec-head__tab${k === key ? ' active' : ''}" onclick="worldMapShow('${id}','${k}',this)">${m.label}</button>`).join('');
     return `
   <div class="sec-head">
-    <div class="sec-head__title">World map <span class="count">${A.escapeText(window.Scope ? Scope.label() : 'G20')}</span><span class="sec-head__sub">latest annual value · click an economy for its profile · grey = outside scope or no data</span></div>
+    <div class="sec-head__title">World map <span class="count">${A.escapeText(window.Scope ? Scope.label() : 'G20')}</span><span class="sec-head__sub">latest annual value · click an economy for its profile · gray = outside scope or no data</span></div>
     <div class="sec-head__actions">${tabs}</div>
   </div>
   <div class="panel mb-20">
@@ -98,7 +98,7 @@
       if (l && Number.isFinite(l.value)) values.set(iso3, l);
     }
     const sorted = [...values.values()].map(l => l.value).sort((a, b) => a - b);
-    // Clip the colour domain to the 5th–95th percentile so one outlier (e.g. hyperinflation)
+    // Clip the color domain to the 5th–95th percentile so one outlier (e.g. hyperinflation)
     // doesn't wash out every other economy; tooltips still show the true value.
     let lo = quantile(sorted, 0.05), hi = quantile(sorted, 0.95);
     if (meta.dir === 'div') { const m = Math.max(Math.abs(lo), Math.abs(hi)) || 1; lo = -m; hi = m; }
@@ -114,7 +114,7 @@
       return mix(base, meta.dir === 'bad' ? neg : info, 0.12 + t * 0.88);
     };
 
-    // Legend: the colour ramp with its capped ends, and which economies sit beyond them.
+    // Legend: the color ramp with its capped ends, and which economies sit beyond them.
     const legend = document.getElementById(`${id}-legend`);
     if (legend) {
       const stops = [0, 0.25, 0.5, 0.75, 1].map(t => `${colorOf(lo + t * (hi - lo))} ${t * 100}%`).join(', ');
@@ -126,8 +126,8 @@
         <span class="worldmap-legend__ramp" style="background:linear-gradient(90deg, ${stops})"></span>
         <span class="worldmap-legend__end">${meta.fmt(hi)}${sorted[sorted.length - 1] > hi ? ' or more' : ''}</span>
         <span class="worldmap-legend__note">${beyond.length
-          ? `Colours capped at the 5th–95th percentile so outliers don't wash out the map; ${beyond.length} beyond the range, e.g. ${beyond.slice(0, 3).map(([iso, l]) => `${A.escapeText(name(iso))} ${meta.fmt(l.value)}`).join(', ')}.`
-          : 'Colour scale spans the 5th–95th percentile.'} Grey: outside scope or no data.</span>` : '';
+          ? `Colors capped at the 5th–95th percentile so outliers don't wash out the map; ${beyond.length} beyond the range, e.g. ${beyond.slice(0, 3).map(([iso, l]) => `${A.escapeText(name(iso))} ${meta.fmt(l.value)}`).join(', ')}.`
+          : 'Color scale spans the 5th–95th percentile.'} Gray: outside scope or no data.</span>` : '';
     }
 
     const data = geo.features.map(f => {

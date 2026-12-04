@@ -570,13 +570,13 @@ function renderGlobalOutlookComputed() {
 
   // Paragraph 2 — Inflation
   const highInflNames = highInflation.slice(0, 3).map(c => A.escapeText(c.name)).join(', ');
-  const p2 = `Median consumer price inflation across the ${PEER()} stood at <strong>${pct(medInf)}</strong> in <strong>${latestYear}</strong>. ${highInflation.length > 0 ? `However, ${highInflNames} continue to face elevated price pressures well above the group average, complicating monetary policy normalisation and compressing real household incomes.` : 'Inflationary pressures are broadly contained across the group, supporting the case for a gradual easing of monetary policy in major economies.'}`;
+  const p2 = `Median consumer price inflation across the ${PEER()} stood at <strong>${pct(medInf)}</strong> in <strong>${latestYear}</strong>. ${highInflation.length > 0 ? `However, ${highInflNames} continue to face elevated price pressures well above the group average, complicating monetary policy normalization and compressing real household incomes.` : 'Inflationary pressures are broadly contained across the group, supporting the case for a gradual easing of monetary policy in major economies.'}`;
 
   // Paragraph 3 — Fiscal
   const p3 = `Fiscal sustainability remains a structural concern across the ${PEER()}. <strong>${highDebtN}</strong> member ${highDebtN === 1 ? 'economy' : 'economies'} carried government debt above 100% of GDP${topDebt ? `, led by <strong>${A.escapeText(topDebt.name)}</strong> at <strong>${parseFloat(topDebt.value.toFixed(0))}%</strong>` : ''}. Unless consolidation efforts accelerate, rising debt-service costs will progressively crowd out the discretionary investment needed in infrastructure, healthcare, and education.`;
 
   // Paragraph 4 — Outlook (prescriptive close)
-  const p4 = `The near-term outlook is shaped by the interaction of three structural forces: the pace of disinflation, the trajectory of public debt, and the uneven diffusion of productivity-enhancing technology investment across member economies. The ${PEER()}'s strongest-growing economies in <strong>${latestYear}</strong>, including <strong>${topRisers.map(c => A.escapeText(c.name)).join(', ')}</strong>, need to sustain investment in physical and digital infrastructure to convert cyclical momentum into durable structural gains. Economies facing fiscal consolidation pressures should prioritise reforms that protect growth-enabling public spending while credibly narrowing deficits over the medium term.`;
+  const p4 = `The near-term outlook is shaped by the interaction of three structural forces: the pace of disinflation, the trajectory of public debt, and the uneven diffusion of productivity-enhancing technology investment across member economies. The ${PEER()}'s strongest-growing economies in <strong>${latestYear}</strong>, including <strong>${topRisers.map(c => A.escapeText(c.name)).join(', ')}</strong>, need to sustain investment in physical and digital infrastructure to convert cyclical momentum into durable structural gains. Economies facing fiscal consolidation pressures should prioritize reforms that protect growth-enabling public spending while credibly narrowing deficits over the medium term.`;
 
   // Paragraph 5 — House view (model-driven, descriptive yield curve; no probability)
   let p5 = '';
@@ -599,7 +599,7 @@ function renderGlobalOutlookComputed() {
   // Key risks — derived from live threshold breaches
   const keyRisks = [];
   if (highInflation.length > 0) keyRisks.push(`Persistent inflation above 8% in ${highInflation.length} ${highInflation.length === 1 ? 'economy' : 'economies'}, limiting the scope for monetary policy easing`);
-  if (contractingN > 0) keyRisks.push(`Economic contraction in ${contractingN} ${PEER()} ${contractingN === 1 ? 'economy' : 'economies'}, signalling structural rather than cyclical weakness`);
+  if (contractingN > 0) keyRisks.push(`Economic contraction in ${contractingN} ${PEER()} ${contractingN === 1 ? 'economy' : 'economies'}, signaling structural rather than cyclical weakness`);
   if (highDebtN > 3) keyRisks.push(`Elevated sovereign debt above 100% of GDP in ${highDebtN} economies, constraining counter-cyclical fiscal capacity`);
   keyRisks.push('Geopolitical economic fragmentation and tariff escalation weighing on global trade and investment flows');
   keyRisks.push('Divergent monetary policy cycles creating exchange rate volatility and capital flow disruption for emerging-market members');
@@ -736,9 +736,9 @@ function sourceRows() {
     ['Real GDP Growth', 'IMF WEO (NGDP_RPCH) / World Bank', coverageText(['GDP_GROWTH']), 'Annual'],
     ['GDP per Capita (PPP)', 'World Bank (NY.GDP.PCAP.PP.CD)', coverageText(['GDP_CAPITA_PPP']), 'Annual'],
     ['Inflation (CPI)', 'IMF WEO (PCPIPCH) / World Bank (FP.CPI.TOTL.ZG)', coverageText(['INFLATION']), 'Annual'],
-    ['Unemployment', 'IMF WEO (LUR) / World Bank ILO modelled', coverageText(['UNEMPLOYMENT']), 'Annual'],
-    ['Youth Unemployment', 'World Bank / ILO modelled (SL.UEM.1524.ZS)', coverageText(['YOUTH_UNEMP']), 'Annual'],
-    ['Female Labour Force Participation', 'World Bank / ILO (SL.TLF.CACT.FE.ZS)', coverageText(['FEMALE_LFP']), 'Annual'],
+    ['Unemployment', 'IMF WEO (LUR) / World Bank ILO modeled', coverageText(['UNEMPLOYMENT']), 'Annual'],
+    ['Youth Unemployment', 'World Bank / ILO modeled (SL.UEM.1524.ZS)', coverageText(['YOUTH_UNEMP']), 'Annual'],
+    ['Female Labor Force Participation', 'World Bank / ILO (SL.TLF.CACT.FE.ZS)', coverageText(['FEMALE_LFP']), 'Annual'],
     ['Current Account Balance', 'IMF WEO (BCA_NGDPD) / World Bank', coverageText(['CURRENT_ACC']), 'Annual'],
     ['Gross Government Debt', 'IMF WEO (GGXWDG_NGDP)', coverageText(['DEBT_GDP']), 'Annual'],
     ['Government Fiscal Balance', 'IMF WEO (GGXCNL_NGDP)', coverageText(['FISCAL_BAL']), 'Annual'],
