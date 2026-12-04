@@ -44,8 +44,10 @@ test('country brief carries the OECD line only where the OECD covers the economy
   const args = { values, shard: null, medians: worldMedians(values), generatedAt: '2026-12-04', latestActualYear: 2025, oecdOutlook: outlook };
   const can = buildBrief({ iso3: 'CAN', name: 'Canada', ...args });
   const nga = buildBrief({ iso3: 'NGA', name: 'Nigeria', ...args });
-  assert.match(can.sections[4], /^The OECD Economic Outlook No 120/);
+  assert.match(can.sections[4], /^The OECD projects growth of 1\.5% in 2027/);
+  assert.match(can.sections[4], /The OECD Economic Outlook No 120 \(December 2026\) puts real GDP growth at \+0\.9% in 2026, \+1\.5% in 2027 and \+1\.9% in 2028/);
   assert.match(can.note, /OECD/);
-  assert.doesNotMatch(nga.sections[4], /OECD/);
+  assert.match(nga.sections[4], /^No OECD projection is published for Nigeria/);
+  assert.doesNotMatch(nga.sections[4], /Economic Outlook No/);
   assert.doesNotMatch(nga.note, /OECD/);
 });
