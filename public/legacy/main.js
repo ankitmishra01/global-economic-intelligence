@@ -117,6 +117,8 @@
 
     // OECD total growth (static file refreshed with the data); optional, never blocks the app
     fetch('oecd-aggregate.json').then(r => r.ok ? r.json() : null).then(j => { if (j) window.OECD_AGG = j; }).catch(() => {});
+    // OECD Economic Outlook projections by economy, quoted in the country briefs (optional).
+    window.OECD_EO_READY = fetch('oecd-outlook.json').then(r => r.ok ? r.json() : null).then(j => { if (j) window.OECD_EO = j; return j; }).catch(() => null);
 
     // Daily market layer: strip + country profile figures (optional, never blocks).
     const realtime = window.loadRealtime ? window.loadRealtime() : Promise.resolve(null);

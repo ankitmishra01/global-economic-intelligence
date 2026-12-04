@@ -422,7 +422,7 @@ function renderCountryBrief(iso3, country, vintage, commentaryDate) {
             return `<span class="m-ind">${key.replace('_',' ')}</span><span class="m-src">${src}</span><span class="m-yr">${label}</span>`;
           }).filter(Boolean).join('')}
         </div>
-        <div class="brief-method__note">Sources: IMF World Economic Outlook · World Bank Open Data CC BY 4.0 · OECD MSTI · Refreshed monthly via automated pipeline.</div>
+        <div class="brief-method__note">Sources: IMF World Economic Outlook · World Bank Open Data CC BY 4.0 · OECD MSTI · ${window.OECD_EO?.source || 'OECD Economic Outlook'} · Refreshed monthly via automated pipeline.</div>
       </div>
     </div>
   </div>`;
@@ -527,7 +527,7 @@ function generateBriefContent(iso3) {
         'Inflation and labour market conditions in the EU aggregate mask substantial divergence across member states, from near-full employment in Germany and the Netherlands to structurally elevated unemployment across southern member economies. The ECB\'s single monetary policy must navigate this heterogeneity.',
         'EU fiscal data aggregates 27 sovereign governments operating under the Stability and Growth Pact framework, which targets deficits below 3% of GDP and debt below 60%, thresholds that multiple member states have exceeded and that are subject to ongoing reform.',
         'As the world\'s largest trading bloc, the EU\'s external position is shaped by Germany\'s manufacturing export surplus, the energy import dependency of southern and eastern member states, and the ongoing reorientation of supply chains away from Russia following the 2022 energy crisis.',
-        'The EU\'s medium-term outlook centres on the twin transitions, digital and green, under the European Green Deal and industrial competitiveness agenda. Structural headwinds include demographic ageing, energy security costs, and competitive pressure from US and Chinese industrial policy in strategic technology sectors.',
+        (window.oecdOutlookSentence ? window.oecdOutlookSentence(window.OECD_EO, 'EA17', { html: true, subject: 'euro area' }) + ' ' : '').trimStart() + 'The EU\'s medium-term outlook centres on the twin transitions, digital and green, under the European Green Deal and industrial competitiveness agenda. Structural headwinds include demographic ageing, energy security costs, and competitive pressure from US and Chinese industrial policy in strategic technology sectors.',
       ],
     };
   }
@@ -907,6 +907,10 @@ function generateBriefContent(iso3) {
 
   // ── Section 4 — Outlook & Key Risks ─────────────────────────────────────────
   const sec4 = [];
+
+  // Official projection first: the current OECD Economic Outlook (where the OECD covers the economy).
+  const oecdLine = window.oecdOutlookSentence ? window.oecdOutlookSentence(window.OECD_EO, iso3, { html: true }) : '';
+  if (oecdLine) sec4.push(oecdLine);
 
   // House view — model-driven, opinionated (data-anchored lead → "However" pivot →
   // conditional risk → prescriptive close). Numbers come from the forecast model / data;

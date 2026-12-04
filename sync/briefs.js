@@ -13,13 +13,15 @@ const registry = require('../public/legacy/countries.json');
 
 const latest = JSON.parse(fs.readFileSync(path.join(DATA, 'latest.json'), 'utf8'));
 const medians = worldMedians(latest.values);
+const oecdPath = path.join(DATA, '..', 'oecd-outlook.json');
+const oecdOutlook = fs.existsSync(oecdPath) ? JSON.parse(fs.readFileSync(oecdPath, 'utf8')) : null;
 fs.mkdirSync(OUT, { recursive: true });
 let n = 0;
 for (const c of registry.countries) {
   const shardPath = path.join(DATA, 'country', `${c.iso3}.json`);
   const shard = fs.existsSync(shardPath) ? JSON.parse(fs.readFileSync(shardPath, 'utf8')) : null;
   if (!latest.values[c.iso3]) continue;
-  const brief = buildBrief({ iso3: c.iso3, name: c.name, values: latest.values, shard, medians, generatedAt: latest.generatedAt, latestActualYear: Number(latest.latestActualYear) });
+  const brief = buildBrief({ iso3: c.iso3, name: c.name, values: latest.values, shard, medians, generatedAt: latest.generatedAt, latestActualYear: Number(latest.latestActualYear), oecdOutlook });
   fs.writeFileSync(path.join(OUT, `${c.iso3}.json`), JSON.stringify(brief, null, 1) + '\n');
   n++;
 }

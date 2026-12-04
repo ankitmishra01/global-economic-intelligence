@@ -7,10 +7,10 @@
   "Consumer prices rose 4.2% in 2025, above typical targets, down from 11.6% in 2022. Unemployment stood at 8.5% (2025), above the world median of 5.1%. Youth unemployment was 21.6% (2025).",
   "Gross government debt is 42% of GDP (2025), a moderate level that has risen from 32% in 2020. The general government balance is −2.8% of GDP (2025).",
   "The current account balance is −1.2% of GDP (2025). Trade equals 65% of GDP (2025), a fairly open economy. Net FDI inflows were 4.1% of GDP (2025).",
-  "IMF projections put government debt at 49% of GDP by 2031, still rising from today's level. Life expectancy is 81.4 years (2024). Population: 20.0 million (2025)."
+  "The OECD Economic Outlook No 120 (December 2026) puts real GDP growth at −0.6% in 2026, +2.3% in 2027 and +2.9% in 2028. It sees inflation at 3.5% and unemployment at 9.3% in 2027. IMF projections put government debt at 49% of GDP by 2031, still rising from today's level. Life expectancy is 81.4 years (2024). Population: 20.0 million (2025)."
  ],
  "asOf": 2025,
  "generatedAt": "2026-12-04T18:23:15.574Z",
  "source": "deterministic",
- "note": "Built from official World Bank and IMF data; IMF projections are labelled as projections."
+ "note": "Built from official World Bank, IMF and OECD data; IMF and OECD projections are labelled as projections."
 }
