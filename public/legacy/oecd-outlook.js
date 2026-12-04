@@ -17,12 +17,15 @@
     const years = [base, base + 1, base + 2].filter((y) => Number.isFinite(a.growth[y]));
     if (!years.length) return '';
     const edition = `OECD Economic Outlook No ${outlook.edition} (${outlook.editionLabel})`;
-    let s = `The ${edition} puts ${subject ? `${subject} ` : ''}real GDP growth at ${list(years.map((y) => `${b(sp(a.growth[y]))} in ${y}`))}.`;
+    // The OECD reports some economies (India) by fiscal year: 2026 means FY2026-27.
+    const fy = Array.isArray(outlook.fiscalYearAreas) && outlook.fiscalYearAreas.includes(area);
+    const yr = (y) => (fy ? `FY${y}-${String(y + 1).slice(2)}` : String(y));
+    let s = `The ${edition} puts ${subject ? `${subject} ` : ''}real GDP growth at ${list(years.map((y) => `${b(sp(a.growth[y]))} in ${yr(y)}`))}.`;
     const next = base + 1;
     const extra = [];
-    if (a.inflation && Number.isFinite(a.inflation[next])) extra.push(`inflation at ${b(p(a.inflation[next]))}`);
+    if (a.inflation && Number.isFinite(a.inflation[next])) extra.push(`consumer price inflation at ${b(p(a.inflation[next]))}`);
     if (a.unemployment && Number.isFinite(a.unemployment[next])) extra.push(`unemployment at ${b(p(a.unemployment[next]))}`);
-    if (extra.length) s += ` It sees ${extra.join(' and ')} in ${next}.`;
+    if (extra.length) s += ` It sees ${extra.join(' and ')} in ${yr(next)}.`;
     return s;
   }
 

@@ -49,7 +49,7 @@ function buildOutlook(rows, { edition, retrieved }) {
     const field = MEASURES[r.MEASURE];
     const v = Number(r.OBS_VALUE);
     if (!field || r.OBS_VALUE === '' || !Number.isFinite(v)) continue;
-    ((areas[r.REF_AREA] ||= {})[field] ||= {})[r.TIME_PERIOD] = Math.round(v * 100) / 100;
+    ((areas[r.REF_AREA] ||= {})[field] ||= {})[r.TIME_PERIOD] = Math.round(v * 1e4) / 1e4; // 4 dp, so one-decimal text rounds as the OECD prints it
   }
   return {
     source: `OECD Economic Outlook No ${edition.number}${edition.label ? ` (${edition.label})` : ''}`,
@@ -58,7 +58,8 @@ function buildOutlook(rows, { edition, retrieved }) {
     dataflow: 'OECD.ECO.MAD DSD_EO@DF_EO',
     url: 'https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef.html',
     retrieved,
-    note: 'Annual %: real GDP growth (GDPV_ANNPCT), headline consumer price inflation (CPI_YTYPCT), unemployment rate (UNR). Years after the last published outturn are OECD projections. W = world, EA17 = euro area.',
+    note: 'Annual %: real GDP growth (GDPV_ANNPCT), headline consumer price inflation (CPI_YTYPCT), unemployment rate (UNR). Years after the last published outturn are OECD projections. India is on a fiscal-year basis (2026 = FY2026-27). W = world, EA17 = euro area.',
+    fiscalYearAreas: ['IND'],
     areas,
   };
 }

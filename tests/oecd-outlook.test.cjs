@@ -13,6 +13,8 @@ const csv = [
   'X,CAN,UNR,A,2027,6.44',
   'X,DEU,GDPV_ANNPCT,A,2026,-0.2',
   'X,DEU,GDPV_ANNPCT,A,2027,',
+  'X,IND,GDPV_ANNPCT,A,2026,7.5496',
+  'X,IND,GDPV_ANNPCT,A,2027,6.85047671393087',
 ].join('\n');
 
 test('OECD edition number maps to its publication month', () => {
@@ -25,10 +27,12 @@ test('OECD outlook sentence quotes only published figures and names the edition'
   const outlook = buildOutlook(parseCsv(csv), { edition: editionFromName('Economic Outlook No 120'), retrieved: '2026-12-04' });
   assert.strictEqual(
     oecdOutlookSentence(outlook, 'CAN'),
-    'The OECD Economic Outlook No 120 (December 2026) puts real GDP growth at +0.9% in 2026, +1.5% in 2027 and +1.9% in 2028. It sees inflation at 2.6% and unemployment at 6.4% in 2027.',
+    'The OECD Economic Outlook No 120 (December 2026) puts real GDP growth at +0.9% in 2026, +1.5% in 2027 and +1.9% in 2028. It sees consumer price inflation at 2.6% and unemployment at 6.4% in 2027.',
   );
   // Missing values are skipped, never shown as zero; negatives use a true minus sign.
   assert.strictEqual(oecdOutlookSentence(outlook, 'DEU'), 'The OECD Economic Outlook No 120 (December 2026) puts real GDP growth at \u22120.2% in 2026.');
+  // 6.8505 must print as 6.9 (as the OECD does), and India is labelled by fiscal year.
+  assert.strictEqual(oecdOutlookSentence(outlook, 'IND'), 'The OECD Economic Outlook No 120 (December 2026) puts real GDP growth at +7.5% in FY2026-27 and +6.9% in FY2027-28.');
   assert.strictEqual(oecdOutlookSentence(outlook, 'NGA'), '');
   assert.strictEqual(oecdOutlookSentence(null, 'CAN'), '');
   assert.match(oecdOutlookSentence(outlook, 'CAN', { html: true }), /<strong>\+0\.9%<\/strong> in 2026/);
