@@ -22,6 +22,8 @@
   const mean = (a) => (a.length ? a.reduce((s, v) => s + v, 0) / a.length : null);
   const median = (a) => { const s = a.filter(fin).sort((x, y) => x - y); if (!s.length) return null; const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  // Counts below 10 are spelled out; data values stay as numerals (economic-writing-style, MECHANICS.md).
+  const count = (n) => (Number.isInteger(n) && n >= 0 && n < 10 ? ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] : String(n));
 
   // ctx: {
   //   iso3, name, peer ('world' | 'G20' ...),
@@ -82,7 +84,7 @@
       const r = rank('GDP');
       const total = (ctx.ranking('GDP') || []).map((c) => c.value).filter(fin).reduce((s, v) => s + v, 0);
       let s = `Output was ${b(usd(gdp.value))} in ${gdp.year}`;
-      if (r) s += `, the ${r.rank === 1 ? 'largest' : `${ordinal(r.rank)}-largest`} of the ${r.of} economies in the ${peer} comparison`;
+      if (r) s += `, the ${r.rank === 1 ? 'largest' : `${ordinal(r.rank)}-largest`} of the ${count(r.of)} economies in the ${peer} comparison`;
       if (total > 0 && gdp.value / total >= 0.005) s += ` and ${pct(gdp.value / total * 100)} of their combined output`;
       s0.push(`${s}.`);
     }
@@ -174,7 +176,7 @@
       if (last8.length >= 4) {
         const pk = last8.reduce((mx, d) => (d.value > mx.value ? d : mx));
         if (pk.year !== inf.year && pk.value - inf.value >= 2) s1.push(`Inflation has fallen by ${pts(pk.value - inf.value)} from its recent peak of ${b(pct(pk.value))} in ${pk.year}.`);
-        else if (pk.year === inf.year && last8.length >= 2 && inf.value - last8[last8.length - 2].value >= 1) s1.push(`That is the highest rate in ${last8.length} years, up from ${pct(last8[last8.length - 2].value)} in ${last8[last8.length - 2].year}.`);
+        else if (pk.year === inf.year && last8.length >= 2 && inf.value - last8[last8.length - 2].value >= 1) s1.push(`That is the highest rate in ${count(last8.length)} years, up from ${pct(last8[last8.length - 2].value)} in ${last8[last8.length - 2].year}.`);
       }
       const ir = rank('INFLATION');
       if (ir && ir.of >= 8) s1.push(`That is the ${ir.of - ir.rank + 1 === 1 ? 'lowest' : `${ordinal(ir.of - ir.rank + 1)}-lowest`} inflation rate of ${ir.of} economies.`);
@@ -261,7 +263,7 @@
       if (d10.length >= 6) {
         const pk = d10.reduce((m, x) => (x.value > m.value ? x : m));
         if (pk.year !== debt.year && pk.value - debt.value >= 3 && !(back5 && pk.year === back5.year)) s2.push(`The ratio peaked at ${pct(pk.value, 0)} in ${pk.year} and has come down by ${pts(pk.value - debt.value, 0)} since.`);
-        else if (pk.year === debt.year) s2.push(`That is the highest ratio in the past ${d10.length} years.`);
+        else if (pk.year === debt.year) s2.push(`That is the highest ratio in the past ${count(d10.length)} years.`);
       }
       if (projLast && projLast.year > debt.year) {
         const d = projLast.value - debt.value;
@@ -323,7 +325,7 @@
         const lo = last10.reduce((m, d) => (d.value < m.value ? d : m)), hi = last10.reduce((m, d) => (d.value > m.value ? d : m));
         if (hi.value - lo.value >= 2) s3.push(`Over the past decade the balance has ranged from ${spct(lo.value)} of GDP in ${lo.year} to ${spct(hi.value)} in ${hi.year}.`);
         const deficits = last10.filter((d) => d.value < 0).length;
-        s3.push(`The current account has been in ${deficits * 2 >= last10.length ? 'deficit' : 'surplus'} in ${deficits * 2 >= last10.length ? deficits : last10.length - deficits} of the past ${last10.length} years${ca.value < 0 ? ', which means the economy has relied on foreign financing for the difference' : ', which means the economy has been a net lender to the rest of the world'}.`);
+        s3.push(`The current account has been in ${deficits * 2 >= last10.length ? 'deficit' : 'surplus'} in ${count(deficits * 2 >= last10.length ? deficits : last10.length - deficits)} of the past ${count(last10.length)} years${ca.value < 0 ? ', which means the economy has relied on foreign financing for the difference' : ', which means the economy has been a net lender to the rest of the world'}.`);
       }
     }
     if (trade) {
