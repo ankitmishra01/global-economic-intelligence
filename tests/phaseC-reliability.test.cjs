@@ -47,10 +47,10 @@ test('briefs state figures with years, skip stale values, and rank the largest e
     BBB: { GDP: [1e12, 2025], GDP_GROWTH: [5.0, 2025] },
   };
   const b = buildBrief({ iso3: 'AAA', name: 'Alpha', values, shard: null, medians: worldMedians(values), generatedAt: '2026-10-17', latestActualYear: 2025 });
-  assert.match(b.sections[0], /the world's largest of 2 measured/);
-  assert.match(b.sections[0], /\+2\.0% in 2025/);
+  assert.match(b.sections[0], /the largest of the 2 economies in the world comparison/);
+  assert.match(b.sections[0], /grew by 2\.0% in 2025/);
   assert.doesNotMatch(b.sections[0], /Manufacturing/);
-  assert.match(b.sections[2], /110% of GDP \(2025\), a very high level/);
+  assert.match(b.sections[2], /110% of GDP in 2025, above 100% of GDP/);
   assert.strictEqual(b.asOf, 2025);
 });
 
