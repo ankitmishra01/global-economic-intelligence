@@ -29,6 +29,9 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+      - name: OECD Economic Outlook projections (oecd-outlook.json; keeps the last file if the OECD gateway fails)
+        run: node sync/oecd-outlook.js
+        continue-on-error: true
       - name: Build country briefs from the shards (data/briefs/)
         run: node sync/briefs.js
       - name: Build What changed (data/what-changed.json)
@@ -39,7 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/legacy/data-snapshot.json public/legacy/data
+          git add public/legacy/data-snapshot.json public/legacy/data public/legacy/oecd-outlook.json public/legacy/oecd-aggregate.json
           if git diff --staged --quiet; then echo "No change"; exit 0; fi
           git commit -m "chore: refresh offline snapshot and data shards [skip ci]"
           .github/scripts/push-with-retry.sh
