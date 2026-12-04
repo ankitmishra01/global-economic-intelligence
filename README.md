@@ -2,9 +2,11 @@
 
 A live economic intelligence dashboard for the G20, combining 25 macroeconomic indicators, country profiles, risk flags, AI readiness analysis, and an honestly validated five year projection engine.
 
-**Production:** [g20-gamma.vercel.app](https://g20-gamma.vercel.app)
+**Live:** [ankitmishra01.github.io/global-economic-intelligence](https://ankitmishra01.github.io/global-economic-intelligence/) (static mirror on GitHub Pages; News, Ask AI and the freshness stamp need the Vercel deployment)
 
-**Projection outlook:** [g20-gamma.vercel.app/legacy/index.html#projections](https://g20-gamma.vercel.app/legacy/index.html#projections)
+**Production (Vercel):** [g20-gamma.vercel.app](https://g20-gamma.vercel.app)
+
+**Projection outlook:** [ankitmishra01.github.io/global-economic-intelligence/#projections](https://ankitmishra01.github.io/global-economic-intelligence/#projections)
 
 ![Production](https://img.shields.io/badge/status-production-047857)
 ![Data refresh](https://img.shields.io/badge/data%20refresh-monthly-1E40AF)
