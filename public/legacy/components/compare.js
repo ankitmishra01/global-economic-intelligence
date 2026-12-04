@@ -102,6 +102,13 @@ function renderCompareChartHTML() {
       <div class="panel__body" style="height:220px;position:relative">
         <canvas id="compare-bar-chart"></canvas>
       </div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="panel__head">
+        <span class="panel__title">Written comparison</span>
+        <span class="panel__meta">Built from the figures above</span>
+      </div>
+      <div class="panel__body" id="compare-written" style="font-size:14px;line-height:1.6;max-width:820px"></div>
     </div>`;
 }
 
@@ -262,6 +269,8 @@ function mountCompareCharts() {
       });
     }
 
+    renderCompareWritten(latest, g20Avg, seriesMap);
+
     _barChartInst = new Chart(barEl.getContext('2d'), {
       type: 'bar',
       data: {
@@ -307,6 +316,31 @@ function mountCompareCharts() {
       },
     });
   }
+}
+
+// Plain-language summary of the comparison (compare-text.js); refreshed with the charts.
+function renderCompareWritten(latest, peerAverage, seriesMap) {
+  const el = document.getElementById('compare-written');
+  if (!el || !window.buildCompareText) return;
+  const { indicator } = _compareState;
+  const meta = INDICATORS[indicator] || {};
+  const draw = () => {
+    const sentences = window.buildCompareText({
+      label: meta.label || indicator,
+      format: meta.format,
+      fmt: v => A.fmtByFormat(v, meta.format),
+      peer: { word: PEER(), average: peerAverage },
+      rows: latest.map(d => ({ iso3: d.iso3, name: d.name, value: d.value, year: d.year, series: seriesMap[d.iso3] || [] })),
+      indicator,
+      outlook: window.OECD_EO || null,
+    });
+    el.innerHTML = sentences.length
+      ? sentences.map(s => `<p style="margin:0 0 8px">${A.escapeText(s)}</p>`).join('')
+      : '<p style="margin:0;color:var(--text-3)">No data to compare for this selection.</p>';
+  };
+  draw();
+  // The OECD projections load separately; add them once they arrive.
+  if (!window.OECD_EO && window.OECD_EO_READY) window.OECD_EO_READY.then(j => { if (j && document.getElementById('compare-written') === el) draw(); });
 }
 
 window.compareToggleCountry = function (iso3, btn) {
