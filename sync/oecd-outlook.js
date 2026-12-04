@@ -84,6 +84,11 @@ async function main() {
   const outlook = buildOutlook(parseCsv(await r.text()), { edition, retrieved });
   const n = Object.keys(outlook.areas).length;
   if (n < 30 || !outlook.areas.OECD?.growth) throw new Error(`OECD Economic Outlook: only ${n} areas parsed`);
+  // Stated assumptions are entered by hand per edition (from the report); keep them while the edition is unchanged.
+  try {
+    const prev = JSON.parse(fs.readFileSync(path.join(LEGACY, 'oecd-outlook.json'), 'utf8'));
+    if (prev.edition === outlook.edition && prev.assumptions) outlook.assumptions = prev.assumptions;
+  } catch (_) { /* first run */ }
   fs.writeFileSync(path.join(LEGACY, 'oecd-outlook.json'), JSON.stringify(outlook) + '\n');
 
   const aggPath = path.join(LEGACY, 'oecd-aggregate.json');

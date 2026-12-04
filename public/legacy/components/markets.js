@@ -101,7 +101,7 @@
     const parts = [];
     if (pr) {
       const lc = pr.lastChange;
-      // Policy moves are shown in a neutral colour: a hike or cut is not good or bad in itself.
+      // Policy moves are shown in a neutral color: a hike or cut is not good or bad in itself.
       const move = lc ? ` <span class="mkt-move">${lc.change > 0 ? '▲' : '▼'} ${Math.abs(lc.change * 100).toFixed(0)}bp</span><span class="mkt-sub"> since ${A.escapeText(fmtMonth(lc.after))}</span>` : '';
       parts.push(`<div><div class="profile-hero__stat-lbl">${pr.euroArea ? 'ECB policy rate' : 'Policy rate'}</div><div class="profile-hero__stat-val">${pr.rate.toFixed(2)}%${move}</div></div>`);
     }

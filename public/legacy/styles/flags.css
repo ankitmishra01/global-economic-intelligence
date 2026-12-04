@@ -1,5 +1,5 @@
 /* ── Risk flags page (components/flags.js) ─────────────────────────────────────
-   Loaded after main.css. All colours come from main.css tokens so light and
+   Loaded after main.css. All colors come from main.css tokens so light and
    dark themes follow automatically. Classes are prefixed fx- to avoid
    colliding with the legacy .flag-item / .flags-* rules. */
 

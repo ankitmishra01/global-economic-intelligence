@@ -14,7 +14,7 @@ const FLAG_DIMENSIONS = [
   { id: 'highInflation',     short: 'CPI inflation',    unit: '%',     signed: false, watch: 5,
     why: 'Erodes real incomes and savings and usually forces tighter monetary policy.' },
   { id: 'highUnemploy',      short: 'Unemployment',     unit: '%',     signed: false, watch: 7,
-    why: 'Signals sustained labour-market slack, weighing on demand and public finances.' },
+    why: 'Signals sustained labor-market slack, weighing on demand and public finances.' },
   { id: 'highYouthUnemp',    short: 'Youth unemp. 15-24', unit: '%',   signed: false, watch: 18,
     why: 'Long spells out of work at entry scar lifetime earnings and productivity.' },
   { id: 'highDebt',          short: 'Govt gross debt',  unit: '% GDP',    signed: false, watch: 90,
@@ -264,7 +264,7 @@ function renderFlags() {
 
   ${summary}
 
-  <div class="sec-head"><div class="sec-head__title">Country × risk matrix<span class="sec-head__sub">value shown in each cell, coloured by severity</span></div></div>
+  <div class="sec-head"><div class="sec-head__title">Country × risk matrix<span class="sec-head__sub">value shown in each cell, colored by severity</span></div></div>
   ${matrix}
 
   <div class="sec-head"><div class="sec-head__title">Flag detail <span class="count">/ ${allFlags.length}</span><span class="sec-head__sub">grouped by severity · largest breach relative to threshold first${groupByRegion ? ' · top 10 per severity, expand for all' : ''}</span></div></div>

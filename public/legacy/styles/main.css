@@ -1253,6 +1253,10 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
   padding-bottom: 5px;
   border-bottom: 1px solid var(--rule);
 }
+/* The section's finding, shown as a claim heading above the body */
+.brief-section__claim { font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--text-1); margin: 2px 0 8px; }
+.brief-section__claim:empty { display: none; }
+
 .brief-section__body {
   margin: 0;
   font-size: 13px;
@@ -2231,7 +2235,7 @@ html.present .agent-drawer { zoom: 1.1; }
 }
 .worldmap-status:empty { display: none; }
 
-/* Coverage tier badge — same pill as the risk badges, tier colours from the status tokens */
+/* Coverage tier badge — same pill as the risk badges, tier colors from the status tokens */
 .tier-pill { margin-left: 6px; vertical-align: 1px; }
 .tier-1 { background: var(--status-stable-bg);    color: var(--status-stable-fg); }
 .tier-2 { background: var(--status-insulated-bg); color: var(--status-insulated-fg); }
@@ -2334,7 +2338,7 @@ html.present .agent-drawer { zoom: 1.1; }
 .qs__empty { padding: 14px 10px; font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
 .qs__hint { border-top: 1px solid var(--rule); padding: 8px 14px; font-family: var(--font-mono); font-size: 10px; color: var(--text-3); }
 @media (max-width: 640px) { .qs-btn__lbl, .qs-kbd { display: none; } .qs-btn::before { content: "⌕"; font-size: 14px; } .qs { top: 60px; } }
-/* World map legend: capped colour ramp + outliers note */
+/* World map legend: capped color ramp + outliers note */
 .worldmap-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 16px 12px; border-top: 1px solid var(--rule); font-family: var(--font-mono); font-size: 10.5px; color: var(--text-3); }
 .worldmap-legend:empty { display: none; }
 .worldmap-legend__ramp { width: 160px; height: 8px; border-radius: 2px; border: 1px solid var(--rule); }

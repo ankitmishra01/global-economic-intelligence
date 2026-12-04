@@ -117,8 +117,8 @@ function mountCompareCharts() {
 
   // Register datalabels plugin once, before any chart is created this call.
   // ChartDataLabels 2.x + Chart.js 4.x: global registration must happen before
-  // chart construction so beforeInit runs and initialises chart.$datalabels.
-  // Without this, the plugin's beforeUpdate fires on uninitialised charts and
+  // chart construction so beforeInit runs and initializes chart.$datalabels.
+  // Without this, the plugin's beforeUpdate fires on uninitialized charts and
   // silently prevents bar animation, leaving bars stuck at the baseline.
   if (window.ChartDataLabels) Chart.register(window.ChartDataLabels);
 
@@ -165,7 +165,7 @@ function mountCompareCharts() {
     return;
   }
 
-  // The first palette colour is near-black ink; in dark mode it disappears on the dark
+  // The first palette color is near-black ink; in dark mode it disappears on the dark
   // panel, so swap it for the dark theme's ink.
   const dark = document.documentElement.getAttribute('data-theme') === 'dark';
   const COLORS = window.CATEGORICAL_PALETTE.map((c, i) => (i === 0 && dark ? 'rgba(242,240,236,1)' : c));
