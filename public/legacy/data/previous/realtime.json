@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-17T03:18:40.149Z",
+ "generatedAt": "2026-12-17T11:45:41.864Z",
  "note": "Official daily reference data, not tick-by-tick prices.",
  "markets": {
   "VIX": {
@@ -48,21 +48,6 @@
    "releaseCadence": "weekly",
    "freshness": "current"
   },
-  "WTI": {
-   "key": "WTI",
-   "label": "WTI",
-   "unit": "USD/bbl",
-   "value": 77.73,
-   "date": "2026-12-15",
-   "previous": 79.19,
-   "previousDate": "2026-12-14",
-   "change": -1.46,
-   "changePct": -1.84,
-   "source": "EIA via FRED (DCOILWTICO)",
-   "frequency": "daily",
-   "releaseCadence": "daily",
-   "freshness": "current"
-  },
   "BRENT": {
    "key": "BRENT",
    "label": "Brent",
@@ -74,6 +59,21 @@
    "change": -0.95,
    "changePct": -1.13,
    "source": "EIA via FRED (DCOILBRENTEU)",
+   "frequency": "daily",
+   "releaseCadence": "daily",
+   "freshness": "current"
+  },
+  "WTI": {
+   "key": "WTI",
+   "label": "WTI",
+   "unit": "USD/bbl",
+   "value": 77.73,
+   "date": "2026-12-15",
+   "previous": 79.19,
+   "previousDate": "2026-12-14",
+   "change": -1.46,
+   "changePct": -1.84,
+   "source": "EIA via FRED (DCOILWTICO)",
    "frequency": "daily",
    "releaseCadence": "daily",
    "freshness": "current"
@@ -292,11 +292,11 @@
   "source": "BIS central bank policy rates (WS_CBPOL)",
   "frequency": "daily",
   "releaseCadence": "weekly",
-  "date": "2026-12-10",
+  "date": "2026-12-15",
   "values": {
    "BRA": {
     "rate": 13.75,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 14,
      "to": 13.75,
@@ -309,7 +309,7 @@
    },
    "AUS": {
     "rate": 4.85,
-    "date": "2026-12-03",
+    "date": "2026-12-10",
     "lastChange": {
      "from": 4.6,
      "to": 4.85,
@@ -317,12 +317,12 @@
      "change": 0.25
     },
     "area": "AU",
-    "freshness": "stale",
+    "freshness": "current",
     "euroArea": false
    },
    "AUT": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -334,12 +334,12 @@
     "euroArea": true
    },
    "CAN": {
-    "rate": 2.5,
-    "date": "2026-12-08",
+    "rate": 2.75,
+    "date": "2026-12-11",
     "lastChange": {
-     "from": 2.25,
-     "to": 2.5,
-     "after": "2026-09",
+     "from": 2.5,
+     "to": 2.75,
+     "after": "2026-11",
      "change": 0.25
     },
     "area": "CA",
@@ -348,7 +348,7 @@
    },
    "CHE": {
     "rate": 0,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 0.25,
      "to": 0,
@@ -361,7 +361,7 @@
    },
    "CHL": {
     "rate": 4.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 4.75,
      "to": 4.5,
@@ -374,7 +374,7 @@
    },
    "CHN": {
     "rate": 3,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 3.1,
      "to": 3,
@@ -387,7 +387,7 @@
    },
    "COL": {
     "rate": 12.25,
-    "date": "2026-12-02",
+    "date": "2026-12-14",
     "lastChange": {
      "from": 12,
      "to": 12.25,
@@ -395,12 +395,12 @@
      "change": 0.25
     },
     "area": "CO",
-    "freshness": "stale",
+    "freshness": "current",
     "euroArea": false
    },
    "CZE": {
     "rate": 4,
-    "date": "2026-12-09",
+    "date": "2026-12-14",
     "lastChange": {
      "from": 3.75,
      "to": 4,
@@ -413,7 +413,7 @@
    },
    "DEU": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -426,7 +426,7 @@
    },
    "DNK": {
     "rate": 2.1,
-    "date": "2026-12-09",
+    "date": "2026-12-14",
     "lastChange": {
      "from": 1.85,
      "to": 2.1,
@@ -439,7 +439,7 @@
    },
    "ESP": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -452,7 +452,7 @@
    },
    "FRA": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -465,7 +465,7 @@
    },
    "GBR": {
     "rate": 4,
-    "date": "2026-12-09",
+    "date": "2026-12-14",
     "lastChange": {
      "from": 3.75,
      "to": 4,
@@ -478,7 +478,7 @@
    },
    "GRC": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -490,12 +490,12 @@
     "euroArea": true
    },
    "HKG": {
-    "rate": 4.25,
-    "date": "2026-12-07",
+    "rate": 4.5,
+    "date": "2026-12-11",
     "lastChange": {
-     "from": 4,
-     "to": 4.25,
-     "after": "2026-08",
+     "from": 4.25,
+     "to": 4.5,
+     "after": "2026-11",
      "change": 0.25
     },
     "area": "HK",
@@ -517,7 +517,7 @@
    },
    "IDN": {
     "rate": 6,
-    "date": "2026-12-09",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 5.75,
      "to": 6,
@@ -556,7 +556,7 @@
    },
    "ISL": {
     "rate": 8,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 7.75,
      "to": 8,
@@ -569,7 +569,7 @@
    },
    "ITA": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -582,7 +582,7 @@
    },
    "JPN": {
     "rate": 1.25,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 1,
      "to": 1.25,
@@ -608,7 +608,7 @@
    },
    "KWT": {
     "rate": 3.5,
-    "date": "2026-12-09",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 3.75,
      "to": 3.5,
@@ -647,7 +647,7 @@
    },
    "MEX": {
     "rate": 6.25,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 6.5,
      "to": 6.25,
@@ -660,7 +660,7 @@
    },
    "MYS": {
     "rate": 2.75,
-    "date": "2026-12-10",
+    "date": "2026-12-14",
     "lastChange": {
      "from": 3,
      "to": 2.75,
@@ -673,7 +673,7 @@
    },
    "NLD": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -686,7 +686,7 @@
    },
    "NOR": {
     "rate": 4.5,
-    "date": "2026-12-09",
+    "date": "2026-12-14",
     "lastChange": {
      "from": 4.25,
      "to": 4.5,
@@ -698,21 +698,21 @@
     "euroArea": false
    },
    "NZL": {
-    "rate": 2.75,
-    "date": "2026-12-04",
+    "rate": 3,
+    "date": "2026-12-11",
     "lastChange": {
-     "from": 2.5,
-     "to": 2.75,
-     "after": "2026-08",
+     "from": 2.75,
+     "to": 3,
+     "after": "2026-11",
      "change": 0.25
     },
     "area": "NZ",
-    "freshness": "delayed",
+    "freshness": "current",
     "euroArea": false
    },
    "PER": {
     "rate": 4.5,
-    "date": "2026-12-01",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 4.25,
      "to": 4.5,
@@ -720,12 +720,12 @@
      "change": 0.25
     },
     "area": "PE",
-    "freshness": "stale",
+    "freshness": "current",
     "euroArea": false
    },
    "POL": {
     "rate": 3.75,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 4,
      "to": 3.75,
@@ -738,7 +738,7 @@
    },
    "PRT": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -751,7 +751,7 @@
    },
    "ROU": {
     "rate": 6.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 6.75,
      "to": 6.5,
@@ -764,7 +764,7 @@
    },
    "SRB": {
     "rate": 6,
-    "date": "2026-11-30",
+    "date": "2026-12-11",
     "lastChange": {
      "from": 5.75,
      "to": 6,
@@ -772,12 +772,12 @@
      "change": 0.25
     },
     "area": "RS",
-    "freshness": "stale",
+    "freshness": "current",
     "euroArea": false
    },
    "RUS": {
     "rate": 14,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 14.25,
      "to": 14,
@@ -789,21 +789,21 @@
     "euroArea": false
    },
    "SAU": {
-    "rate": 4.5,
-    "date": "2026-11-30",
+    "rate": 4.75,
+    "date": "2026-12-13",
     "lastChange": {
-     "from": 4.25,
-     "to": 4.5,
-     "after": "2026-08",
+     "from": 4.5,
+     "to": 4.75,
+     "after": "2026-11",
      "change": 0.25
     },
     "area": "SA",
-    "freshness": "stale",
+    "freshness": "current",
     "euroArea": false
    },
    "SWE": {
     "rate": 2,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 1.75,
      "to": 2,
@@ -816,7 +816,7 @@
    },
    "THA": {
     "rate": 1,
-    "date": "2026-12-03",
+    "date": "2026-12-09",
     "lastChange": {
      "from": 1.25,
      "to": 1,
@@ -824,7 +824,7 @@
      "change": -0.25
     },
     "area": "TH",
-    "freshness": "stale",
+    "freshness": "current",
     "euroArea": false
    },
    "TUR": {
@@ -842,7 +842,7 @@
    },
    "USA": {
     "rate": 4.125,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 3.875,
      "to": 4.125,
@@ -855,7 +855,7 @@
    },
    "BEL": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -868,7 +868,7 @@
    },
    "BGR": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -881,7 +881,7 @@
    },
    "HRV": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -894,7 +894,7 @@
    },
    "CYP": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -907,7 +907,7 @@
    },
    "EST": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -920,7 +920,7 @@
    },
    "FIN": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -933,7 +933,7 @@
    },
    "IRL": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -946,7 +946,7 @@
    },
    "LVA": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -959,7 +959,7 @@
    },
    "LTU": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -972,7 +972,7 @@
    },
    "LUX": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -985,7 +985,7 @@
    },
    "MLT": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -998,7 +998,7 @@
    },
    "SVK": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -1011,7 +1011,7 @@
    },
    "SVN": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -1024,7 +1024,7 @@
    },
    "EUU": {
     "rate": 2.5,
-    "date": "2026-12-10",
+    "date": "2026-12-15",
     "lastChange": {
      "from": 2.25,
      "to": 2.5,
@@ -1037,7 +1037,7 @@
    },
    "ZAF": {
     "rate": 7.25,
-    "date": "2026-12-09",
+    "date": "2026-12-11",
     "lastChange": {
      "from": 7,
      "to": 7.25,
