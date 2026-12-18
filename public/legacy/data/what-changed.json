@@ -1,10 +1,10 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-18T02:28:34.745Z",
+ "generatedAt": "2026-12-18T11:26:58.402Z",
  "asOf": "2026-12-17",
  "comparedWith": {
   "latest": "2026-12-02T00:51:30.929Z",
-  "realtime": "2026-12-17T21:18:48.590Z"
+  "realtime": "2026-12-18T02:28:32.573Z"
  },
  "note": "Deterministic diff of the published data; daily official reference series, not tick prices.",
  "counts": {
@@ -282,7 +282,7 @@
    "asOf": "2026-12-16",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 1.201,
+   "materiality": 0.721,
    "g20": true,
    "carried": true
   },
@@ -300,7 +300,7 @@
    "asOf": "2026-12-16",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.785,
+   "materiality": 0.471,
    "g20": false,
    "carried": true
   },
@@ -318,7 +318,7 @@
    "asOf": "2026-12-16",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.782,
+   "materiality": 0.469,
    "g20": false,
    "carried": true
   },
@@ -336,7 +336,7 @@
    "asOf": "2026-12-08",
    "source": "EIA via FRED (DCOILBRENTEU)",
    "newSinceLastRefresh": false,
-   "materiality": 0.7,
+   "materiality": 0.42,
    "g20": true,
    "carried": true
   },
@@ -354,7 +354,7 @@
    "asOf": "2026-12-10",
    "source": "Cboe via FRED (VIXCLS)",
    "newSinceLastRefresh": false,
-   "materiality": 0.112,
+   "materiality": 0.067,
    "g20": true,
    "carried": true
   },
@@ -372,7 +372,7 @@
    "asOf": "2026-12-11",
    "source": "Cboe via FRED (VIXCLS)",
    "newSinceLastRefresh": false,
-   "materiality": 0.08,
+   "materiality": 0.048,
    "g20": true,
    "carried": true
   },
@@ -390,7 +390,7 @@
    "asOf": "2026-12-11",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.055,
+   "materiality": 0.033,
    "g20": true,
    "carried": true
   },
@@ -408,7 +408,7 @@
    "asOf": "2026-12-10",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.02,
+   "materiality": 0.012,
    "g20": false,
    "carried": true
   }
