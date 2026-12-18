@@ -1,8 +1,23 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-18T02:28:32.573Z",
+ "generatedAt": "2026-12-18T11:26:56.681Z",
  "note": "Official daily reference data, not tick-by-tick prices.",
  "markets": {
+  "VIX": {
+   "key": "VIX",
+   "label": "VIX",
+   "unit": "index",
+   "value": 23.77,
+   "date": "2026-12-16",
+   "previous": 25.4,
+   "previousDate": "2026-12-15",
+   "change": -1.63,
+   "changePct": -6.42,
+   "source": "Cboe via FRED (VIXCLS)",
+   "frequency": "daily",
+   "releaseCadence": "daily",
+   "freshness": "current"
+  },
   "USD_BROAD": {
    "key": "USD_BROAD",
    "label": "Broad dollar",
@@ -17,6 +32,21 @@
    "frequency": "daily",
    "releaseCadence": "weekly",
    "freshness": "current"
+  },
+  "WTI": {
+   "key": "WTI",
+   "label": "WTI",
+   "unit": "USD/bbl",
+   "value": 77.73,
+   "date": "2026-12-15",
+   "previous": 79.19,
+   "previousDate": "2026-12-14",
+   "change": -1.46,
+   "changePct": -1.84,
+   "source": "EIA via FRED (DCOILWTICO)",
+   "frequency": "daily",
+   "releaseCadence": "daily",
+   "freshness": "delayed"
   },
   "BRENT": {
    "key": "BRENT",
@@ -44,36 +74,6 @@
    "change": 0.06,
    "changePct": 1.24,
    "source": "U.S. Treasury via FRED (DGS10)",
-   "frequency": "daily",
-   "releaseCadence": "daily",
-   "freshness": "current"
-  },
-  "WTI": {
-   "key": "WTI",
-   "label": "WTI",
-   "unit": "USD/bbl",
-   "value": 77.73,
-   "date": "2026-12-15",
-   "previous": 79.19,
-   "previousDate": "2026-12-14",
-   "change": -1.46,
-   "changePct": -1.84,
-   "source": "EIA via FRED (DCOILWTICO)",
-   "frequency": "daily",
-   "releaseCadence": "daily",
-   "freshness": "delayed"
-  },
-  "VIX": {
-   "key": "VIX",
-   "label": "VIX",
-   "unit": "index",
-   "value": 23.77,
-   "date": "2026-12-16",
-   "previous": 25.4,
-   "previousDate": "2026-12-15",
-   "change": -1.63,
-   "changePct": -6.42,
-   "source": "Cboe via FRED (VIXCLS)",
    "frequency": "daily",
    "releaseCadence": "daily",
    "freshness": "current"

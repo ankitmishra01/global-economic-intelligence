@@ -1,16 +1,16 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-18T11:26:58.402Z",
- "asOf": "2026-12-17",
+ "generatedAt": "2026-12-18T21:13:37.457Z",
+ "asOf": "2026-12-18",
  "comparedWith": {
   "latest": "2026-12-02T00:51:30.929Z",
-  "realtime": "2026-12-18T02:28:32.573Z"
+  "realtime": "2026-12-18T11:26:56.681Z"
  },
  "note": "Deterministic diff of the published data; daily official reference series, not tick prices.",
  "counts": {
   "fx": 6,
   "policy": 14,
-  "market": 3
+  "market": 4
  },
  "items": [
   {
@@ -18,16 +18,16 @@
    "kind": "fx",
    "iso3": "MEX",
    "currency": "MXN",
-   "title": "MXN weakened 7.5% against the US dollar over 30 days",
-   "value": 19.8566,
-   "change": 7.55,
+   "title": "MXN weakened 7.6% against the US dollar over 30 days",
+   "value": 19.9887,
+   "change": 7.61,
    "unit": "% vs USD",
    "window": "30d",
    "direction": "weaker",
-   "asOf": "2026-12-17",
+   "asOf": "2026-12-18",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 4.53,
+   "materiality": 4.566,
    "g20": true
   },
   {
@@ -167,6 +167,23 @@
    "g20": true
   },
   {
+   "id": "market:VIX:2026-12-17",
+   "kind": "market",
+   "iso3": null,
+   "market": "VIX",
+   "title": "VIX fell -14.3% to 20.4",
+   "value": 20.38,
+   "previous": 23.77,
+   "change": -14.26,
+   "unit": "%",
+   "direction": "down",
+   "asOf": "2026-12-17",
+   "source": "Cboe via FRED (VIXCLS)",
+   "newSinceLastRefresh": true,
+   "materiality": 3.565,
+   "g20": true
+  },
+  {
    "id": "policy:SWE:2",
    "kind": "policy",
    "iso3": "SWE",
@@ -282,7 +299,7 @@
    "asOf": "2026-12-16",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.721,
+   "materiality": 0.433,
    "g20": true,
    "carried": true
   },
@@ -300,7 +317,7 @@
    "asOf": "2026-12-16",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.471,
+   "materiality": 0.283,
    "g20": false,
    "carried": true
   },
@@ -318,7 +335,7 @@
    "asOf": "2026-12-16",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.469,
+   "materiality": 0.281,
    "g20": false,
    "carried": true
   },
@@ -336,7 +353,7 @@
    "asOf": "2026-12-08",
    "source": "EIA via FRED (DCOILBRENTEU)",
    "newSinceLastRefresh": false,
-   "materiality": 0.42,
+   "materiality": 0.252,
    "g20": true,
    "carried": true
   },
@@ -354,7 +371,7 @@
    "asOf": "2026-12-10",
    "source": "Cboe via FRED (VIXCLS)",
    "newSinceLastRefresh": false,
-   "materiality": 0.067,
+   "materiality": 0.04,
    "g20": true,
    "carried": true
   },
@@ -372,7 +389,7 @@
    "asOf": "2026-12-11",
    "source": "Cboe via FRED (VIXCLS)",
    "newSinceLastRefresh": false,
-   "materiality": 0.048,
+   "materiality": 0.029,
    "g20": true,
    "carried": true
   },
@@ -390,7 +407,7 @@
    "asOf": "2026-12-11",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.033,
+   "materiality": 0.02,
    "g20": true,
    "carried": true
   },
@@ -408,7 +425,7 @@
    "asOf": "2026-12-10",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.012,
+   "materiality": 0.007,
    "g20": false,
    "carried": true
   }
