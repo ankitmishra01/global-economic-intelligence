@@ -1,8 +1,23 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-21T23:39:01.121Z",
+ "generatedAt": "2026-12-22T12:48:30.908Z",
  "note": "Official daily reference data, not tick-by-tick prices.",
  "markets": {
+  "VIX": {
+   "key": "VIX",
+   "label": "VIX",
+   "unit": "index",
+   "value": 17.39,
+   "date": "2026-12-18",
+   "previous": 20.38,
+   "previousDate": "2026-12-17",
+   "change": -2.99,
+   "changePct": -14.67,
+   "source": "Cboe via FRED (VIXCLS)",
+   "frequency": "daily",
+   "releaseCadence": "daily",
+   "freshness": "stale"
+  },
   "BRENT": {
    "key": "BRENT",
    "label": "Brent",
@@ -14,21 +29,6 @@
    "change": -0.95,
    "changePct": -1.13,
    "source": "EIA via FRED (DCOILBRENTEU)",
-   "frequency": "daily",
-   "releaseCadence": "daily",
-   "freshness": "stale"
-  },
-  "WTI": {
-   "key": "WTI",
-   "label": "WTI",
-   "unit": "USD/bbl",
-   "value": 77.73,
-   "date": "2026-12-15",
-   "previous": 79.19,
-   "previousDate": "2026-12-14",
-   "change": -1.46,
-   "changePct": -1.84,
-   "source": "EIA via FRED (DCOILWTICO)",
    "frequency": "daily",
    "releaseCadence": "daily",
    "freshness": "stale"
@@ -63,17 +63,17 @@
    "releaseCadence": "daily",
    "freshness": "stale"
   },
-  "VIX": {
-   "key": "VIX",
-   "label": "VIX",
-   "unit": "index",
-   "value": 17.39,
-   "date": "2026-12-18",
-   "previous": 20.38,
-   "previousDate": "2026-12-17",
-   "change": -2.99,
-   "changePct": -14.67,
-   "source": "Cboe via FRED (VIXCLS)",
+  "WTI": {
+   "key": "WTI",
+   "label": "WTI",
+   "unit": "USD/bbl",
+   "value": 77.73,
+   "date": "2026-12-15",
+   "previous": 79.19,
+   "previousDate": "2026-12-14",
+   "change": -1.46,
+   "changePct": -1.84,
+   "source": "EIA via FRED (DCOILWTICO)",
    "frequency": "daily",
    "releaseCadence": "daily",
    "freshness": "stale"
@@ -343,7 +343,7 @@
      "change": 0.25
     },
     "area": "CA",
-    "freshness": "current",
+    "freshness": "delayed",
     "euroArea": false
    },
    "CHE": {
@@ -499,7 +499,7 @@
      "change": 0.25
     },
     "area": "HK",
-    "freshness": "current",
+    "freshness": "delayed",
     "euroArea": false
    },
    "HUN": {
@@ -512,7 +512,7 @@
      "change": -0.25
     },
     "area": "HU",
-    "freshness": "delayed",
+    "freshness": "stale",
     "euroArea": false
    },
    "IDN": {
@@ -707,7 +707,7 @@
      "change": 0.25
     },
     "area": "NZ",
-    "freshness": "current",
+    "freshness": "delayed",
     "euroArea": false
    },
    "PER": {
@@ -772,7 +772,7 @@
      "change": 0.25
     },
     "area": "RS",
-    "freshness": "current",
+    "freshness": "delayed",
     "euroArea": false
    },
    "RUS": {
@@ -824,7 +824,7 @@
      "change": -0.25
     },
     "area": "TH",
-    "freshness": "delayed",
+    "freshness": "stale",
     "euroArea": false
    },
    "TUR": {
@@ -1045,7 +1045,7 @@
      "change": 0.25
     },
     "area": "ZA",
-    "freshness": "current",
+    "freshness": "delayed",
     "euroArea": false
    },
    "ARG": {
