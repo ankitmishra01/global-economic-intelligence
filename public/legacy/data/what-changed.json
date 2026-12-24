@@ -1,10 +1,10 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-24T12:35:37.376Z",
+ "generatedAt": "2026-12-24T22:02:04.071Z",
  "asOf": "2026-12-23",
  "comparedWith": {
   "latest": "2026-12-02T00:51:30.929Z",
-  "realtime": "2026-12-24T03:26:11.407Z"
+  "realtime": "2026-12-24T12:35:30.507Z"
  },
  "note": "Deterministic diff of the published data; daily official reference series, not tick prices.",
  "counts": {
@@ -150,23 +150,6 @@
    "g20": true
   },
   {
-   "id": "fx:BRL:30d:stronger",
-   "kind": "fx",
-   "iso3": "BRA",
-   "currency": "BRL",
-   "title": "BRL strengthened 5.8% against the US dollar over 30 days",
-   "value": 5.652,
-   "change": -5.77,
-   "unit": "% vs USD",
-   "window": "30d",
-   "direction": "stronger",
-   "asOf": "2026-12-23",
-   "source": "European Central Bank euro foreign exchange reference rates",
-   "newSinceLastRefresh": false,
-   "materiality": 3.462,
-   "g20": true
-  },
-  {
    "id": "policy:SWE:2",
    "kind": "policy",
    "iso3": "SWE",
@@ -182,6 +165,24 @@
    "newSinceLastRefresh": false,
    "materiality": 2.4,
    "g20": false
+  },
+  {
+   "id": "fx:BRL:30d:stronger",
+   "kind": "fx",
+   "iso3": "BRA",
+   "currency": "BRL",
+   "title": "BRL strengthened 5.8% against the US dollar over 30 days",
+   "value": 5.652,
+   "change": -5.77,
+   "unit": "% vs USD",
+   "window": "30d",
+   "direction": "stronger",
+   "asOf": "2026-12-23",
+   "source": "European Central Bank euro foreign exchange reference rates",
+   "newSinceLastRefresh": false,
+   "materiality": 2.077,
+   "g20": true,
+   "carried": true
   },
   {
    "id": "policy:PER:4.5",
@@ -282,7 +283,7 @@
    "asOf": "2026-12-18",
    "source": "Cboe via FRED (VIXCLS)",
    "newSinceLastRefresh": false,
-   "materiality": 0.172,
+   "materiality": 0.103,
    "g20": true,
    "carried": true
   },
@@ -300,7 +301,7 @@
    "asOf": "2026-12-18",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.077,
+   "materiality": 0.046,
    "g20": true,
    "carried": true
   },
@@ -318,7 +319,7 @@
    "asOf": "2026-12-17",
    "source": "Cboe via FRED (VIXCLS)",
    "newSinceLastRefresh": false,
-   "materiality": 0.06,
+   "materiality": 0.036,
    "g20": true,
    "carried": true
   },
@@ -336,7 +337,7 @@
    "asOf": "2026-12-16",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.002,
+   "materiality": 0.001,
    "g20": true,
    "carried": true
   },
@@ -354,7 +355,7 @@
    "asOf": "2026-12-16",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.002,
+   "materiality": 0.001,
    "g20": false,
    "carried": true
   },
@@ -372,7 +373,7 @@
    "asOf": "2026-12-16",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.002,
+   "materiality": 0.001,
    "g20": false,
    "carried": true
   },
