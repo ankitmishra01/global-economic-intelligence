@@ -1,16 +1,16 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-24T22:02:04.071Z",
+ "generatedAt": "2026-12-25T03:12:31.901Z",
  "asOf": "2026-12-23",
  "comparedWith": {
   "latest": "2026-12-02T00:51:30.929Z",
-  "realtime": "2026-12-24T12:35:30.507Z"
+  "realtime": "2026-12-24T22:01:56.012Z"
  },
  "note": "Deterministic diff of the published data; daily official reference series, not tick prices.",
  "counts": {
   "policy": 14,
-  "fx": 6,
-  "market": 3
+  "fx": 5,
+  "market": 2
  },
  "items": [
   {
@@ -167,24 +167,6 @@
    "g20": false
   },
   {
-   "id": "fx:BRL:30d:stronger",
-   "kind": "fx",
-   "iso3": "BRA",
-   "currency": "BRL",
-   "title": "BRL strengthened 5.8% against the US dollar over 30 days",
-   "value": 5.652,
-   "change": -5.77,
-   "unit": "% vs USD",
-   "window": "30d",
-   "direction": "stronger",
-   "asOf": "2026-12-23",
-   "source": "European Central Bank euro foreign exchange reference rates",
-   "newSinceLastRefresh": false,
-   "materiality": 2.077,
-   "g20": true,
-   "carried": true
-  },
-  {
    "id": "policy:PER:4.5",
    "kind": "policy",
    "iso3": "PER",
@@ -270,6 +252,24 @@
    "g20": false
   },
   {
+   "id": "fx:BRL:30d:stronger",
+   "kind": "fx",
+   "iso3": "BRA",
+   "currency": "BRL",
+   "title": "BRL strengthened 5.8% against the US dollar over 30 days",
+   "value": 5.652,
+   "change": -5.77,
+   "unit": "% vs USD",
+   "window": "30d",
+   "direction": "stronger",
+   "asOf": "2026-12-23",
+   "source": "European Central Bank euro foreign exchange reference rates",
+   "newSinceLastRefresh": false,
+   "materiality": 1.246,
+   "g20": true,
+   "carried": true
+  },
+  {
    "id": "market:VIX:2026-12-18",
    "kind": "market",
    "iso3": null,
@@ -283,7 +283,7 @@
    "asOf": "2026-12-18",
    "source": "Cboe via FRED (VIXCLS)",
    "newSinceLastRefresh": false,
-   "materiality": 0.103,
+   "materiality": 0.062,
    "g20": true,
    "carried": true
   },
@@ -301,7 +301,7 @@
    "asOf": "2026-12-18",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.046,
+   "materiality": 0.028,
    "g20": true,
    "carried": true
   },
@@ -319,7 +319,7 @@
    "asOf": "2026-12-17",
    "source": "Cboe via FRED (VIXCLS)",
    "newSinceLastRefresh": false,
-   "materiality": 0.036,
+   "materiality": 0.022,
    "g20": true,
    "carried": true
   },
@@ -375,42 +375,6 @@
    "newSinceLastRefresh": false,
    "materiality": 0.001,
    "g20": false,
-   "carried": true
-  },
-  {
-   "id": "market:VIX:2026-12-11",
-   "kind": "market",
-   "iso3": null,
-   "market": "VIX",
-   "title": "VIX fell -11.4% to 23.3",
-   "value": 23.25,
-   "previous": 26.23,
-   "change": -11.36,
-   "unit": "%",
-   "direction": "down",
-   "asOf": "2026-12-11",
-   "source": "Cboe via FRED (VIXCLS)",
-   "newSinceLastRefresh": false,
-   "materiality": 0.001,
-   "g20": true,
-   "carried": true
-  },
-  {
-   "id": "fx:ZAR:30d:weaker",
-   "kind": "fx",
-   "iso3": "ZAF",
-   "currency": "ZAR",
-   "title": "ZAR weakened 5.5% against the US dollar over 30 days",
-   "value": 17.473,
-   "change": 5.49,
-   "unit": "% vs USD",
-   "window": "30d",
-   "direction": "weaker",
-   "asOf": "2026-12-11",
-   "source": "European Central Bank euro foreign exchange reference rates",
-   "newSinceLastRefresh": false,
-   "materiality": 0.001,
-   "g20": true,
    "carried": true
   }
  ]
