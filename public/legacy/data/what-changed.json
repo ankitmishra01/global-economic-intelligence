@@ -1,10 +1,10 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-25T12:22:14.143Z",
+ "generatedAt": "2026-12-25T21:59:13.112Z",
  "asOf": "2026-12-23",
  "comparedWith": {
   "latest": "2026-12-02T00:51:30.929Z",
-  "realtime": "2026-12-25T03:12:24.808Z"
+  "realtime": "2026-12-25T12:22:06.679Z"
  },
  "note": "Deterministic diff of the published data; daily official reference series, not tick prices.",
  "counts": {
@@ -265,7 +265,7 @@
    "asOf": "2026-12-23",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.748,
+   "materiality": 0.449,
    "g20": true,
    "carried": true
   },
@@ -283,7 +283,7 @@
    "asOf": "2026-12-18",
    "source": "Cboe via FRED (VIXCLS)",
    "newSinceLastRefresh": false,
-   "materiality": 0.037,
+   "materiality": 0.022,
    "g20": true,
    "carried": true
   },
@@ -301,7 +301,7 @@
    "asOf": "2026-12-18",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.017,
+   "materiality": 0.01,
    "g20": true,
    "carried": true
   },
@@ -319,7 +319,7 @@
    "asOf": "2026-12-17",
    "source": "Cboe via FRED (VIXCLS)",
    "newSinceLastRefresh": false,
-   "materiality": 0.013,
+   "materiality": 0.008,
    "g20": true,
    "carried": true
   },
