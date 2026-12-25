@@ -1,21 +1,21 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-24T22:01:56.012Z",
+ "generatedAt": "2026-12-25T03:12:24.808Z",
  "note": "Official daily reference data, not tick-by-tick prices.",
  "markets": {
-  "VIX": {
-   "key": "VIX",
-   "label": "VIX",
+  "USD_BROAD": {
+   "key": "USD_BROAD",
+   "label": "Broad dollar",
    "unit": "index",
-   "value": 15.68,
-   "date": "2026-12-23",
-   "previous": 17.35,
-   "previousDate": "2026-12-22",
-   "change": -1.67,
-   "changePct": -9.63,
-   "source": "Cboe via FRED (VIXCLS)",
+   "value": 125.88,
+   "date": "2026-12-18",
+   "previous": 125.782,
+   "previousDate": "2026-12-17",
+   "change": 0.098,
+   "changePct": 0.08,
+   "source": "Federal Reserve via FRED (DTWEXBGS)",
    "frequency": "daily",
-   "releaseCadence": "daily",
+   "releaseCadence": "weekly",
    "freshness": "current"
   },
   "US10Y": {
@@ -31,19 +31,19 @@
    "source": "U.S. Treasury via FRED (DGS10)",
    "frequency": "daily",
    "releaseCadence": "daily",
-   "freshness": "current"
+   "freshness": "delayed"
   },
-  "WTI": {
-   "key": "WTI",
-   "label": "WTI",
-   "unit": "USD/bbl",
-   "value": 86.64,
-   "date": "2026-12-22",
-   "previous": 84.47,
-   "previousDate": "2026-12-21",
-   "change": 2.17,
-   "changePct": 2.57,
-   "source": "EIA via FRED (DCOILWTICO)",
+  "VIX": {
+   "key": "VIX",
+   "label": "VIX",
+   "unit": "index",
+   "value": 15.68,
+   "date": "2026-12-23",
+   "previous": 17.35,
+   "previousDate": "2026-12-22",
+   "change": -1.67,
+   "changePct": -9.63,
+   "source": "Cboe via FRED (VIXCLS)",
    "frequency": "daily",
    "releaseCadence": "daily",
    "freshness": "current"
@@ -61,22 +61,22 @@
    "source": "EIA via FRED (DCOILBRENTEU)",
    "frequency": "daily",
    "releaseCadence": "daily",
-   "freshness": "current"
+   "freshness": "delayed"
   },
-  "USD_BROAD": {
-   "key": "USD_BROAD",
-   "label": "Broad dollar",
-   "unit": "index",
-   "value": 125.88,
-   "date": "2026-12-18",
-   "previous": 125.782,
-   "previousDate": "2026-12-17",
-   "change": 0.098,
-   "changePct": 0.08,
-   "source": "Federal Reserve via FRED (DTWEXBGS)",
+  "WTI": {
+   "key": "WTI",
+   "label": "WTI",
+   "unit": "USD/bbl",
+   "value": 86.64,
+   "date": "2026-12-22",
+   "previous": 84.47,
+   "previousDate": "2026-12-21",
+   "change": 2.17,
+   "changePct": 2.57,
+   "source": "EIA via FRED (DCOILWTICO)",
    "frequency": "daily",
-   "releaseCadence": "weekly",
-   "freshness": "current"
+   "releaseCadence": "daily",
+   "freshness": "delayed"
   }
  },
  "fx": {
