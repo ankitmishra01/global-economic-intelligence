@@ -1,8 +1,23 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-26T03:07:10.499Z",
+ "generatedAt": "2026-12-28T14:31:08.828Z",
  "note": "Official daily reference data, not tick-by-tick prices.",
  "markets": {
+  "VIX": {
+   "key": "VIX",
+   "label": "VIX",
+   "unit": "index",
+   "value": 15.68,
+   "date": "2026-12-23",
+   "previous": 17.35,
+   "previousDate": "2026-12-22",
+   "change": -1.67,
+   "changePct": -9.63,
+   "source": "Cboe via FRED (VIXCLS)",
+   "frequency": "daily",
+   "releaseCadence": "daily",
+   "freshness": "stale"
+  },
   "WTI": {
    "key": "WTI",
    "label": "WTI",
@@ -32,21 +47,6 @@
    "frequency": "daily",
    "releaseCadence": "daily",
    "freshness": "stale"
-  },
-  "VIX": {
-   "key": "VIX",
-   "label": "VIX",
-   "unit": "index",
-   "value": 15.68,
-   "date": "2026-12-23",
-   "previous": 17.35,
-   "previousDate": "2026-12-22",
-   "change": -1.67,
-   "changePct": -9.63,
-   "source": "Cboe via FRED (VIXCLS)",
-   "frequency": "daily",
-   "releaseCadence": "daily",
-   "freshness": "delayed"
   },
   "US10Y": {
    "key": "US10Y",
@@ -86,7 +86,7 @@
   "monthAgoDate": "2026-11-24",
   "source": "European Central Bank euro foreign exchange reference rates",
   "frequency": "daily",
-  "freshness": "current",
+  "freshness": "stale",
   "values": {
    "JPY": {
     "perUsd": 161.95,
