@@ -1,15 +1,15 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-29T22:44:38.531Z",
+ "generatedAt": "2026-12-30T03:33:51.613Z",
  "asOf": "2026-12-23",
  "comparedWith": {
   "latest": "2026-12-02T00:51:30.929Z",
-  "realtime": "2026-12-29T13:40:32.242Z"
+  "realtime": "2026-12-29T22:44:29.808Z"
  },
  "note": "Deterministic diff of the published data; daily official reference series, not tick prices.",
  "counts": {
   "policy": 14,
-  "fx": 5,
+  "fx": 2,
   "market": 2
  },
  "items": [
@@ -265,7 +265,7 @@
    "asOf": "2026-12-23",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.035,
+   "materiality": 0.021,
    "g20": true,
    "carried": true
   },
@@ -283,7 +283,7 @@
    "asOf": "2026-12-18",
    "source": "Cboe via FRED (VIXCLS)",
    "newSinceLastRefresh": false,
-   "materiality": 0.002,
+   "materiality": 0.001,
    "g20": true,
    "carried": true
   },
@@ -321,60 +321,6 @@
    "newSinceLastRefresh": false,
    "materiality": 0.001,
    "g20": true,
-   "carried": true
-  },
-  {
-   "id": "fx:AUD:30d:weaker",
-   "kind": "fx",
-   "iso3": "AUS",
-   "currency": "AUD",
-   "title": "AUD weakened 5.6% against the US dollar over 30 days",
-   "value": 1.5623,
-   "change": 5.56,
-   "unit": "% vs USD",
-   "window": "30d",
-   "direction": "weaker",
-   "asOf": "2026-12-16",
-   "source": "European Central Bank euro foreign exchange reference rates",
-   "newSinceLastRefresh": false,
-   "materiality": 0.001,
-   "g20": true,
-   "carried": true
-  },
-  {
-   "id": "fx:NOK:30d:weaker",
-   "kind": "fx",
-   "iso3": "NOR",
-   "currency": "NOK",
-   "title": "NOK weakened 5.5% against the US dollar over 30 days",
-   "value": 10.1238,
-   "change": 5.45,
-   "unit": "% vs USD",
-   "window": "30d",
-   "direction": "weaker",
-   "asOf": "2026-12-16",
-   "source": "European Central Bank euro foreign exchange reference rates",
-   "newSinceLastRefresh": false,
-   "materiality": 0.001,
-   "g20": false,
-   "carried": true
-  },
-  {
-   "id": "fx:SEK:30d:weaker",
-   "kind": "fx",
-   "iso3": "SWE",
-   "currency": "SEK",
-   "title": "SEK weakened 5.4% against the US dollar over 30 days",
-   "value": 10.6208,
-   "change": 5.43,
-   "unit": "% vs USD",
-   "window": "30d",
-   "direction": "weaker",
-   "asOf": "2026-12-16",
-   "source": "European Central Bank euro foreign exchange reference rates",
-   "newSinceLastRefresh": false,
-   "materiality": 0.001,
-   "g20": false,
    "carried": true
   }
  ]
