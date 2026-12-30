@@ -1,22 +1,22 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-30T03:33:44.931Z",
+ "generatedAt": "2026-12-30T12:56:35.593Z",
  "note": "Official daily reference data, not tick-by-tick prices.",
  "markets": {
-  "US10Y": {
-   "key": "US10Y",
-   "label": "US 10Y",
-   "unit": "%",
-   "value": 5.04,
-   "date": "2026-12-28",
-   "previous": 5.04,
-   "previousDate": "2026-12-24",
-   "change": 0,
-   "changePct": 0,
-   "source": "U.S. Treasury via FRED (DGS10)",
+  "WTI": {
+   "key": "WTI",
+   "label": "WTI",
+   "unit": "USD/bbl",
+   "value": 86.64,
+   "date": "2026-12-22",
+   "previous": 84.47,
+   "previousDate": "2026-12-21",
+   "change": 2.17,
+   "changePct": 2.57,
+   "source": "EIA via FRED (DCOILWTICO)",
    "frequency": "daily",
    "releaseCadence": "daily",
-   "freshness": "current"
+   "freshness": "stale"
   },
   "USD_BROAD": {
    "key": "USD_BROAD",
@@ -33,17 +33,17 @@
    "releaseCadence": "weekly",
    "freshness": "current"
   },
-  "VIX": {
-   "key": "VIX",
-   "label": "VIX",
-   "unit": "index",
-   "value": 15.43,
+  "US10Y": {
+   "key": "US10Y",
+   "label": "US 10Y",
+   "unit": "%",
+   "value": 5.04,
    "date": "2026-12-28",
-   "previous": 14.82,
+   "previous": 5.04,
    "previousDate": "2026-12-24",
-   "change": 0.61,
-   "changePct": 4.12,
-   "source": "Cboe via FRED (VIXCLS)",
+   "change": 0,
+   "changePct": 0,
+   "source": "U.S. Treasury via FRED (DGS10)",
    "frequency": "daily",
    "releaseCadence": "daily",
    "freshness": "current"
@@ -63,20 +63,20 @@
    "releaseCadence": "daily",
    "freshness": "stale"
   },
-  "WTI": {
-   "key": "WTI",
-   "label": "WTI",
-   "unit": "USD/bbl",
-   "value": 86.64,
-   "date": "2026-12-22",
-   "previous": 84.47,
-   "previousDate": "2026-12-21",
-   "change": 2.17,
-   "changePct": 2.57,
-   "source": "EIA via FRED (DCOILWTICO)",
+  "VIX": {
+   "key": "VIX",
+   "label": "VIX",
+   "unit": "index",
+   "value": 15.43,
+   "date": "2026-12-28",
+   "previous": 14.82,
+   "previousDate": "2026-12-24",
+   "change": 0.61,
+   "changePct": 4.12,
+   "source": "Cboe via FRED (VIXCLS)",
    "frequency": "daily",
    "releaseCadence": "daily",
-   "freshness": "stale"
+   "freshness": "current"
   }
  },
  "fx": {
