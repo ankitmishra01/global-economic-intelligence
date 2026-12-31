@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-31T03:44:12.338Z",
+ "generatedAt": "2026-12-31T13:15:04.089Z",
  "note": "Official daily reference data, not tick-by-tick prices.",
  "markets": {
   "US10Y": {
@@ -14,21 +14,6 @@
    "change": 0.03,
    "changePct": 0.6,
    "source": "U.S. Treasury via FRED (DGS10)",
-   "frequency": "daily",
-   "releaseCadence": "daily",
-   "freshness": "current"
-  },
-  "BRENT": {
-   "key": "BRENT",
-   "label": "Brent",
-   "unit": "USD/bbl",
-   "value": 88.09,
-   "date": "2026-12-29",
-   "previous": 90.11,
-   "previousDate": "2026-12-24",
-   "change": -2.02,
-   "changePct": -2.24,
-   "source": "EIA via FRED (DCOILBRENTEU)",
    "frequency": "daily",
    "releaseCadence": "daily",
    "freshness": "current"
@@ -48,21 +33,6 @@
    "releaseCadence": "daily",
    "freshness": "current"
   },
-  "USD_BROAD": {
-   "key": "USD_BROAD",
-   "label": "Broad dollar",
-   "unit": "index",
-   "value": 125.375,
-   "date": "2026-12-24",
-   "previous": 125.708,
-   "previousDate": "2026-12-23",
-   "change": -0.333,
-   "changePct": -0.27,
-   "source": "Federal Reserve via FRED (DTWEXBGS)",
-   "frequency": "daily",
-   "releaseCadence": "weekly",
-   "freshness": "current"
-  },
   "WTI": {
    "key": "WTI",
    "label": "WTI",
@@ -76,6 +46,36 @@
    "source": "EIA via FRED (DCOILWTICO)",
    "frequency": "daily",
    "releaseCadence": "daily",
+   "freshness": "current"
+  },
+  "BRENT": {
+   "key": "BRENT",
+   "label": "Brent",
+   "unit": "USD/bbl",
+   "value": 88.09,
+   "date": "2026-12-29",
+   "previous": 90.11,
+   "previousDate": "2026-12-24",
+   "change": -2.02,
+   "changePct": -2.24,
+   "source": "EIA via FRED (DCOILBRENTEU)",
+   "frequency": "daily",
+   "releaseCadence": "daily",
+   "freshness": "current"
+  },
+  "USD_BROAD": {
+   "key": "USD_BROAD",
+   "label": "Broad dollar",
+   "unit": "index",
+   "value": 125.375,
+   "date": "2026-12-24",
+   "previous": 125.708,
+   "previousDate": "2026-12-23",
+   "change": -0.333,
+   "changePct": -0.27,
+   "source": "Federal Reserve via FRED (DTWEXBGS)",
+   "frequency": "daily",
+   "releaseCadence": "weekly",
    "freshness": "current"
   }
  },
