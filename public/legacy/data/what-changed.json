@@ -1,16 +1,16 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-30T22:48:57.896Z",
+ "generatedAt": "2026-12-31T03:44:20.571Z",
  "asOf": "2026-12-23",
  "comparedWith": {
   "latest": "2026-12-02T00:51:30.929Z",
-  "realtime": "2026-12-30T12:56:35.593Z"
+  "realtime": "2026-12-30T22:48:49.765Z"
  },
  "note": "Deterministic diff of the published data; daily official reference series, not tick prices.",
  "counts": {
   "policy": 14,
   "fx": 2,
-  "market": 2
+  "market": 1
  },
  "items": [
   {
@@ -265,7 +265,7 @@
    "asOf": "2026-12-23",
    "source": "European Central Bank euro foreign exchange reference rates",
    "newSinceLastRefresh": false,
-   "materiality": 0.008,
+   "materiality": 0.005,
    "g20": true,
    "carried": true
   },
@@ -300,24 +300,6 @@
    "direction": "weaker",
    "asOf": "2026-12-18",
    "source": "European Central Bank euro foreign exchange reference rates",
-   "newSinceLastRefresh": false,
-   "materiality": 0.001,
-   "g20": true,
-   "carried": true
-  },
-  {
-   "id": "market:VIX:2026-12-17",
-   "kind": "market",
-   "iso3": null,
-   "market": "VIX",
-   "title": "VIX fell -14.3% to 20.4",
-   "value": 20.38,
-   "previous": 23.77,
-   "change": -14.26,
-   "unit": "%",
-   "direction": "down",
-   "asOf": "2026-12-17",
-   "source": "Cboe via FRED (VIXCLS)",
    "newSinceLastRefresh": false,
    "materiality": 0.001,
    "g20": true,
