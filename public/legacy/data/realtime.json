@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2027-01-01T13:46:27.474Z",
+ "generatedAt": "2027-01-01T22:47:36.050Z",
  "note": "Official daily reference data, not tick-by-tick prices.",
  "markets": {
   "US10Y": {
@@ -14,6 +14,21 @@
    "change": -0.01,
    "changePct": -0.2,
    "source": "U.S. Treasury via FRED (DGS10)",
+   "frequency": "daily",
+   "releaseCadence": "daily",
+   "freshness": "current"
+  },
+  "VIX": {
+   "key": "VIX",
+   "label": "VIX",
+   "unit": "index",
+   "value": 16.82,
+   "date": "2026-12-30",
+   "previous": 15.55,
+   "previousDate": "2026-12-29",
+   "change": 1.27,
+   "changePct": 8.17,
+   "source": "Cboe via FRED (VIXCLS)",
    "frequency": "daily",
    "releaseCadence": "daily",
    "freshness": "current"
@@ -32,21 +47,6 @@
    "frequency": "daily",
    "releaseCadence": "daily",
    "freshness": "stale"
-  },
-  "VIX": {
-   "key": "VIX",
-   "label": "VIX",
-   "unit": "index",
-   "value": 16.82,
-   "date": "2026-12-30",
-   "previous": 15.55,
-   "previousDate": "2026-12-29",
-   "change": 1.27,
-   "changePct": 8.17,
-   "source": "Cboe via FRED (VIXCLS)",
-   "frequency": "daily",
-   "releaseCadence": "daily",
-   "freshness": "current"
   },
   "BRENT": {
    "key": "BRENT",
